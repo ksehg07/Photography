@@ -1,0 +1,5793 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+drizzle/
+  meta/
+    _journal.json
+    0000_snapshot.json
+  0000_quick_umar.sql
+public/
+  file.svg
+  globe.svg
+  next.svg
+  vercel.svg
+  window.svg
+src/
+  actions/
+    auth.ts
+  app/
+    admin/
+      (protected)/
+        photographs/
+          page.tsx
+        videos/
+          page.tsx
+        layout.tsx
+        page.tsx
+      forgot-password/
+        page.tsx
+      login/
+        page.tsx
+      reset-password/
+        page.tsx
+      setup-password/
+        page.tsx
+    ai-videography/
+      [slug]/
+        not-found.tsx
+        page.tsx
+      page.tsx
+    api/
+      auth/
+        [...path]/
+          route.ts
+      contact/
+        route.ts
+    cinematography/
+      [slug]/
+        not-found.tsx
+        page.tsx
+      page.tsx
+    contact/
+      page.tsx
+    photography/
+      [slug]/
+        not-found.tsx
+        page.tsx
+      page.tsx
+    error.tsx
+    favicon.ico
+    globals.css
+    layout.tsx
+    loading.tsx
+    not-found.tsx
+    page.tsx
+    robots.ts
+    sitemap.ts
+  components/
+    admin/
+      AdminLoginForm.tsx
+      AdminSignOutButton.tsx
+      ForgotPasswordForm.tsx
+      ResetPasswordForm.tsx
+    contact/
+      ContactForm.tsx
+    layout/
+      BackToTop.tsx
+      MobileNav.tsx
+      NavLinks.tsx
+      PageShell.tsx
+      SiteFooter.tsx
+      SiteHeader.tsx
+      SkipLink.tsx
+    media/
+      CloudinaryImage.tsx
+      LightboxModal.tsx
+      MediaGrid.tsx
+      YouTubePlayer.tsx
+      YouTubeThumbnailImage.tsx
+    work/
+      CategoryFilter.tsx
+      CreditsList.tsx
+      FilteredProjectsView.tsx
+      ProjectCard.tsx
+      ProjectDetailContent.tsx
+      ProjectDetailSkeleton.tsx
+      ProjectNav.tsx
+  content/
+    index.ts
+    photography.ts
+    site.ts
+  db/
+    index.ts
+    queries.ts
+    schema.ts
+    seed.ts
+  lib/
+    auth/
+      admin.ts
+      client.ts
+      server.ts
+    validation/
+      auth.ts
+    cloudinary.ts
+    metadata.ts
+    project-routes.ts
+    rate-limit.ts
+    validation.ts
+    youtube.ts
+  types/
+    media.ts
+    project.ts
+    site.ts
+  proxy.ts
+.gitignore
+AGENTS.md
+ARCHITECTURE.md
+DASHBOARD_ARCHITECTURE.md
+drizzle.config.ts
+eslint.config.mjs
+neon.ts
+next.config.ts
+package.json
+README.md
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="drizzle/meta/_journal.json">
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797938550432,
+      "tag": "0000_quick_umar",
+      "breakpoints": true
+    }
+  ]
+}
+</file>
+
+<file path="drizzle/meta/0000_snapshot.json">
+{
+  "id": "a3afd727-6f5f-4aef-aef2-d7363f1283ef",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.admin_users": {
+      "name": "admin_users",
+      "schema": "",
+      "columns": {
+        "auth_user_id": {
+          "name": "auth_user_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.photographs": {
+      "name": "photographs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "image_url": {
+          "name": "image_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cloudinary_public_id": {
+          "name": "cloudinary_public_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alt_text": {
+          "name": "alt_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "width": {
+          "name": "width",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "height": {
+          "name": "height",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_published": {
+          "name": "is_published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "photographs_published_order_idx": {
+          "name": "photographs_published_order_idx",
+          "columns": [
+            {
+              "expression": "is_published",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "sort_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.video_snapshots": {
+      "name": "video_snapshots",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "video_id": {
+          "name": "video_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "image_url": {
+          "name": "image_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cloudinary_public_id": {
+          "name": "cloudinary_public_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alt_text": {
+          "name": "alt_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "video_snapshots_video_order_idx": {
+          "name": "video_snapshots_video_order_idx",
+          "columns": [
+            {
+              "expression": "video_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "sort_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "video_snapshots_video_id_videos_id_fk": {
+          "name": "video_snapshots_video_id_videos_id_fk",
+          "tableFrom": "video_snapshots",
+          "tableTo": "videos",
+          "columnsFrom": [
+            "video_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.videos": {
+      "name": "videos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "category": {
+          "name": "category",
+          "type": "video_category",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "youtube_video_id": {
+          "name": "youtube_video_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cover_image_url": {
+          "name": "cover_image_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "year": {
+          "name": "year",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_published": {
+          "name": "is_published",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "sort_order": {
+          "name": "sort_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "videos_category_published_order_idx": {
+          "name": "videos_category_published_order_idx",
+          "columns": [
+            {
+              "expression": "category",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "is_published",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "sort_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "videos_slug_unique": {
+          "name": "videos_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.video_category": {
+      "name": "video_category",
+      "schema": "public",
+      "values": [
+        "cinematography",
+        "ai_videography"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
+</file>
+
+<file path="drizzle/0000_quick_umar.sql">
+CREATE TYPE "public"."video_category" AS ENUM('cinematography', 'ai_videography');--> statement-breakpoint
+CREATE TABLE "admin_users" (
+	"auth_user_id" uuid PRIMARY KEY NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "photographs" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"title" text NOT NULL,
+	"description" text,
+	"image_url" text NOT NULL,
+	"cloudinary_public_id" text,
+	"alt_text" text,
+	"width" integer,
+	"height" integer,
+	"is_published" boolean DEFAULT false NOT NULL,
+	"sort_order" integer DEFAULT 0 NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "video_snapshots" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"video_id" uuid NOT NULL,
+	"image_url" text NOT NULL,
+	"cloudinary_public_id" text,
+	"alt_text" text,
+	"sort_order" integer DEFAULT 0 NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "videos" (
+	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+	"title" text NOT NULL,
+	"slug" text NOT NULL,
+	"description" text,
+	"category" "video_category" NOT NULL,
+	"youtube_video_id" text NOT NULL,
+	"cover_image_url" text,
+	"year" integer,
+	"is_published" boolean DEFAULT false NOT NULL,
+	"sort_order" integer DEFAULT 0 NOT NULL,
+	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "videos_slug_unique" UNIQUE("slug")
+);
+--> statement-breakpoint
+ALTER TABLE "video_snapshots" ADD CONSTRAINT "video_snapshots_video_id_videos_id_fk" FOREIGN KEY ("video_id") REFERENCES "public"."videos"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "photographs_published_order_idx" ON "photographs" USING btree ("is_published","sort_order");--> statement-breakpoint
+CREATE INDEX "video_snapshots_video_order_idx" ON "video_snapshots" USING btree ("video_id","sort_order");--> statement-breakpoint
+CREATE INDEX "videos_category_published_order_idx" ON "videos" USING btree ("category","is_published","sort_order");
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION "public"."set_updated_at"()
+RETURNS trigger AS $$
+BEGIN
+  NEW.updated_at = now();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;--> statement-breakpoint
+CREATE TRIGGER "videos_set_updated_at"
+BEFORE UPDATE ON "public"."videos"
+FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();--> statement-breakpoint
+CREATE TRIGGER "photographs_set_updated_at"
+BEFORE UPDATE ON "public"."photographs"
+FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+</file>
+
+<file path="src/actions/auth.ts">
+"use server";
+
+import { headers } from "next/headers";
+import { isAuthorizedAdminEmail } from "@/lib/auth/admin";
+import { auth } from "@/lib/auth/server";
+import { checkRateLimit } from "@/lib/rate-limit";
+import {
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} from "@/lib/validation/auth";
+
+export interface AuthActionResult {
+  ok: boolean;
+  message: string;
+}
+
+const GENERIC_RESET_MESSAGE =
+  "If an authorised administrator account matches that email, a password reset link has been sent.";
+
+async function getSafeResetRedirectUrl(): Promise<string> {
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host");
+  const proto = hdrs.get("x-forwarded-proto") || (host?.startsWith("localhost") ? "http" : "https");
+
+  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL;
+  const origin = host ? `${proto}://${host}` : configuredOrigin || "http://localhost:3000";
+
+  const target = new URL("/admin/reset-password", origin);
+  if (target.origin !== new URL(origin).origin) {
+    throw new Error("Invalid redirect origin.");
+  }
+
+  return target.toString();
+}
+
+export async function requestOwnerPasswordReset(input: {
+  email: string;
+}): Promise<AuthActionResult> {
+  const hdrs = await headers();
+  const clientIp =
+    hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+
+  const rate = checkRateLimit(`forgot-pw:${clientIp}`, 5, 60_000);
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      message: "Too many requests. Please wait a minute before trying again.",
+    };
+  }
+
+  const parsed = forgotPasswordSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: parsed.error.issues[0]?.message || "Please enter a valid email.",
+    };
+  }
+
+  try {
+    const isAllowed = await isAuthorizedAdminEmail(parsed.data.email);
+    if (isAllowed) {
+      const redirectTo = await getSafeResetRedirectUrl();
+      await auth.requestPasswordReset({
+        email: parsed.data.email,
+        redirectTo,
+      });
+    }
+  } catch {
+    // Do not expose internal email/account state on enumeration-sensitive path
+  }
+
+  return {
+    ok: true,
+    message: GENERIC_RESET_MESSAGE,
+  };
+}
+
+export async function resetOwnerPassword(input: {
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+}): Promise<AuthActionResult> {
+  const hdrs = await headers();
+  const clientIp =
+    hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+
+  const rate = checkRateLimit(`reset-pw:${clientIp}`, 8, 60_000);
+  if (!rate.allowed) {
+    return {
+      ok: false,
+      message: "Too many attempts. Please wait a minute before trying again.",
+    };
+  }
+
+  const parsed = resetPasswordSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: parsed.error.issues[0]?.message || "Invalid password input.",
+    };
+  }
+
+  try {
+    const { error } = await auth.resetPassword({
+      newPassword: parsed.data.newPassword,
+      token: parsed.data.token,
+    });
+
+    if (error) {
+      return {
+        ok: false,
+        message:
+          "This reset link is invalid, expired, or has already been used. Please request a new link.",
+      };
+    }
+
+    return {
+      ok: true,
+      message: "Your password has been updated. You can now sign in.",
+    };
+  } catch {
+    return {
+      ok: false,
+      message:
+        "This reset link is invalid, expired, or has already been used. Please request a new link.",
+    };
+  }
+}
+</file>
+
+<file path="src/app/admin/(protected)/photographs/page.tsx">
+import { asc } from "drizzle-orm";
+import { db } from "@/db";
+import { photographs } from "@/db/schema";
+import { requireAdmin } from "@/lib/auth/admin";
+
+export default async function AdminPhotographsPage() {
+  await requireAdmin();
+
+  const rows = await db
+    .select()
+    .from(photographs)
+    .orderBy(asc(photographs.sortOrder));
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-1">
+        <h1 className="font-serif text-2xl text-foreground">Photographs</h1>
+        <p className="text-xs text-ink-muted">
+          {rows.length === 0
+            ? "No photographs stored in PostgreSQL yet. Ready for Cloudinary integration."
+            : `${rows.length} photograph record(s) in Neon PostgreSQL.`}
+        </p>
+      </header>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/admin/(protected)/videos/page.tsx">
+import { asc } from "drizzle-orm";
+import { db } from "@/db";
+import { videos } from "@/db/schema";
+import { requireAdmin } from "@/lib/auth/admin";
+
+export default async function AdminVideosPage() {
+  await requireAdmin();
+
+  const rows = await db
+    .select()
+    .from(videos)
+    .orderBy(asc(videos.category), asc(videos.sortOrder));
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-1">
+        <h1 className="font-serif text-2xl text-foreground">Videos</h1>
+        <p className="text-xs text-ink-muted">
+          Cinematography and AI Videography records in Neon PostgreSQL.
+        </p>
+      </header>
+
+      <div className="divide-y divide-border rounded-xl border border-border">
+        {rows.map((video) => (
+          <div
+            key={video.id}
+            className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"
+          >
+            <div>
+              <p className="font-serif text-lg text-foreground">{video.title}</p>
+              <p className="text-xs text-ink-muted">
+                {video.category} · /{video.slug} · YouTube: {video.youtubeVideoId}
+              </p>
+            </div>
+            <span className="text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+              {video.isPublished ? "Published" : "Draft"}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/admin/(protected)/layout.tsx">
+import Link from "next/link";
+import { Suspense, type ReactNode } from "react";
+import { AdminSignOutButton } from "@/components/admin/AdminSignOutButton";
+import { requireAdmin } from "@/lib/auth/admin";
+
+async function AdminGuardWrapper({ children }: { children: ReactNode }) {
+  const admin = await requireAdmin();
+
+  return (
+    <div className="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 md:px-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+        <nav aria-label="Admin navigation" className="flex flex-wrap gap-6">
+          <Link
+            href="/admin"
+            className="text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:text-primary"
+          >
+            Overview
+          </Link>
+          <Link
+            href="/admin/videos"
+            className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary"
+          >
+            Videos
+          </Link>
+          <Link
+            href="/admin/photographs"
+            className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary"
+          >
+            Photographs
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-5">
+          <span className="text-xs text-ink-muted">{admin.email}</span>
+          <AdminSignOutButton />
+        </div>
+      </div>
+
+      {children}
+    </div>
+  );
+}
+
+export default function AdminProtectedLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto w-full max-w-[1440px] px-4 py-12 text-xs uppercase tracking-[0.16em] text-ink-muted sm:px-6 md:px-8">
+          Verifying owner session...
+        </div>
+      }
+    >
+      <AdminGuardWrapper>{children}</AdminGuardWrapper>
+    </Suspense>
+  );
+}
+</file>
+
+<file path="src/app/admin/(protected)/page.tsx">
+import Link from "next/link";
+import { db } from "@/db";
+import { photographs, videos } from "@/db/schema";
+import { requireAdmin } from "@/lib/auth/admin";
+
+export default async function AdminDashboardPage() {
+  await requireAdmin();
+
+  const [allVideos, allPhotos] = await Promise.all([
+    db.select({ category: videos.category, isPublished: videos.isPublished }).from(videos),
+    db.select({ isPublished: photographs.isPublished }).from(photographs),
+  ]);
+
+  const publishedVideos = allVideos.filter((v) => v.isPublished).length;
+  const publishedPhotos = allPhotos.filter((p) => p.isPublished).length;
+
+  return (
+    <div className="space-y-8">
+      <header className="space-y-1">
+        <h1 className="font-serif text-3xl text-foreground">Owner Dashboard</h1>
+        <p className="text-xs tracking-wide text-ink-muted">
+          Database-backed portfolio management foundation.
+        </p>
+      </header>
+
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <Link
+          href="/admin/videos"
+          className="rounded-xl border border-border bg-surface-subtle/50 p-6 transition-colors hover:border-primary"
+        >
+          <p className="text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+            Videos (Cinematography &amp; AI)
+          </p>
+          <p className="mt-2 font-serif text-3xl text-foreground">
+            {allVideos.length}
+          </p>
+          <p className="mt-1 text-xs text-ink-muted">
+            {publishedVideos} published
+          </p>
+        </Link>
+
+        <Link
+          href="/admin/photographs"
+          className="rounded-xl border border-border bg-surface-subtle/50 p-6 transition-colors hover:border-primary"
+        >
+          <p className="text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+            Photographs
+          </p>
+          <p className="mt-2 font-serif text-3xl text-foreground">
+            {allPhotos.length}
+          </p>
+          <p className="mt-1 text-xs text-ink-muted">
+            {publishedPhotos} published
+          </p>
+        </Link>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/admin/forgot-password/page.tsx">
+import type { Metadata } from "next";
+import { ForgotPasswordForm } from "@/components/admin/ForgotPasswordForm";
+
+export const metadata: Metadata = {
+  title: "Password Recovery — Sarthak Rajkunwar Bharija",
+  robots: { index: false, follow: false },
+};
+
+export default function AdminForgotPasswordPage() {
+  return (
+    <div className="flex min-h-[70vh] items-center justify-center px-4 py-12 sm:px-6">
+      <ForgotPasswordForm />
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/admin/login/page.tsx">
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
+
+export const metadata: Metadata = {
+  title: "Owner Sign In — Sarthak Rajkunwar Bharija",
+  robots: { index: false, follow: false },
+};
+
+export default function AdminLoginPage() {
+  return (
+    <div className="flex min-h-[70vh] items-center justify-center px-4 py-12 sm:px-6">
+      <Suspense fallback={null}>
+        <AdminLoginForm />
+      </Suspense>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/admin/reset-password/page.tsx">
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { ResetPasswordForm } from "@/components/admin/ResetPasswordForm";
+
+export const metadata: Metadata = {
+  title: "Reset Password — Sarthak Rajkunwar Bharija",
+  robots: { index: false, follow: false },
+};
+
+export default function AdminResetPasswordPage() {
+  return (
+    <div className="flex min-h-[70vh] items-center justify-center px-4 py-12 sm:px-6">
+      <Suspense fallback={null}>
+        <ResetPasswordForm />
+      </Suspense>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/admin/setup-password/page.tsx">
+import { redirect } from "next/navigation";
+
+export default function AdminSetupPasswordPage() {
+  redirect("/admin/forgot-password");
+}
+</file>
+
+<file path="src/app/ai-videography/[slug]/not-found.tsx">
+import Link from "next/link";
+
+export default function AIVideographyNotFound() {
+  return (
+    <div className="mx-auto flex max-w-2xl flex-col items-start px-6 py-24">
+      <p className="text-xs uppercase tracking-widest text-primary">404</p>
+      <h1 className="mt-2 font-serif text-3xl text-foreground">
+        Project not found
+      </h1>
+      <p className="mt-3 text-sm text-ink-muted">
+        This AI videography project does not exist or has been archived.
+      </p>
+      <Link
+        href="/ai-videography"
+        className="mt-6 border border-border px-4 py-2 text-xs uppercase tracking-widest text-foreground hover:border-primary hover:text-primary"
+      >
+        Back to AI Videography
+      </Link>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/ai-videography/[slug]/page.tsx">
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { ProjectDetailContent } from "@/components/work/ProjectDetailContent";
+import { ProjectDetailSkeleton } from "@/components/work/ProjectDetailSkeleton";
+import {
+  getProjectByDisciplineAndSlug,
+  getSlugsByDiscipline,
+} from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
+
+export async function generateStaticParams() {
+  const slugs = await getSlugsByDiscipline("ai-videography");
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectByDisciplineAndSlug("ai-videography", slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  return createPageMetadata({
+    title: project.title,
+    description: project.summary,
+    path: `/ai-videography/${project.slug}`,
+    ogPublicId: project.coverImage?.publicId,
+  });
+}
+
+export default function AIVideographyProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<ProjectDetailSkeleton />}>
+      <ProjectDetailContent params={params} discipline="ai-videography" />
+    </Suspense>
+  );
+}
+</file>
+
+<file path="src/app/ai-videography/page.tsx">
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PageShell } from "@/components/layout/PageShell";
+import { CategoryFilter } from "@/components/work/CategoryFilter";
+import { FilteredProjectsView } from "@/components/work/FilteredProjectsView";
+import { getProjectsByDiscipline } from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "AI Videography",
+  description:
+    "AI videography and generative moving-image projects by Sarthak Rajkunwar Bharija.",
+  path: "/ai-videography",
+});
+
+async function AIVideographyList() {
+  const projects = await getProjectsByDiscipline("ai-videography");
+  const categories = Array.from(
+    new Set(projects.map((p) => p.category).filter(Boolean))
+  ) as string[];
+
+  return (
+    <>
+      {categories.length > 1 && (
+        <CategoryFilter categories={categories} basePath="/ai-videography" />
+      )}
+      <FilteredProjectsView projects={projects} discipline="ai-videography" />
+    </>
+  );
+}
+
+export default function AIVideographyPage() {
+  return (
+    <PageShell>
+      <h1 className="sr-only">AI Videography</h1>
+      <Suspense
+        fallback={
+          <div className="flex flex-col gap-5">
+            <div className="aspect-video w-full animate-pulse rounded-xl bg-surface-subtle" />
+          </div>
+        }
+      >
+        <AIVideographyList />
+      </Suspense>
+    </PageShell>
+  );
+}
+</file>
+
+<file path="src/app/api/auth/[...path]/route.ts">
+import { auth } from "@/lib/auth/server";
+
+export const { GET, POST } = auth.handler();
+</file>
+
+<file path="src/app/api/contact/route.ts">
+import { NextResponse } from "next/server";
+import { checkRateLimit } from "@/lib/rate-limit";
+import { validateContactPayload } from "@/lib/validation";
+
+export async function POST(request: Request) {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  const clientIp = forwardedFor?.split(",")[0]?.trim() || "local";
+
+  const rate = checkRateLimit(clientIp, 5, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { message: "Too many requests. Please wait a minute before retrying." },
+      { status: 429 }
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { message: "Invalid JSON payload." },
+      { status: 400 }
+    );
+  }
+
+  const validation = validateContactPayload(body);
+
+  if (!validation.valid) {
+    // Silently succeed if honeypot triggered
+    if (validation.errors.website) {
+      return NextResponse.json({ message: "Inquiry received." }, { status: 200 });
+    }
+    return NextResponse.json(
+      { message: "Validation failed.", errors: validation.errors },
+      { status: 400 }
+    );
+  }
+
+  // Note: Transactional email delivery (e.g. Resend) will be wired when RESEND_API_KEY
+  // and CONTACT_TO_EMAIL are configured in .env.local.
+  const hasEmailConfig =
+    Boolean(process.env.RESEND_API_KEY) && Boolean(process.env.CONTACT_TO_EMAIL);
+
+  if (!hasEmailConfig) {
+    return NextResponse.json(
+      {
+        message:
+          "Inquiry validated (email transport not yet configured in environment).",
+      },
+      { status: 200 }
+    );
+  }
+
+  return NextResponse.json(
+    { message: "Thank you. Your inquiry has been received." },
+    { status: 200 }
+  );
+}
+</file>
+
+<file path="src/app/cinematography/[slug]/not-found.tsx">
+import Link from "next/link";
+
+export default function CinematographyNotFound() {
+  return (
+    <div className="mx-auto flex max-w-2xl flex-col items-start px-6 py-24">
+      <p className="text-xs uppercase tracking-widest text-primary">404</p>
+      <h1 className="mt-2 font-serif text-3xl text-foreground">
+        Film not found
+      </h1>
+      <p className="mt-3 text-sm text-ink-muted">
+        This cinematography project does not exist or has been archived.
+      </p>
+      <Link
+        href="/cinematography"
+        className="mt-6 border border-border px-4 py-2 text-xs uppercase tracking-widest text-foreground hover:border-primary hover:text-primary"
+      >
+        Back to Cinematography
+      </Link>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/cinematography/[slug]/page.tsx">
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { ProjectDetailContent } from "@/components/work/ProjectDetailContent";
+import { ProjectDetailSkeleton } from "@/components/work/ProjectDetailSkeleton";
+import {
+  getProjectByDisciplineAndSlug,
+  getSlugsByDiscipline,
+} from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
+
+export async function generateStaticParams() {
+  const slugs = await getSlugsByDiscipline("cinematography");
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectByDisciplineAndSlug("cinematography", slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  return createPageMetadata({
+    title: project.title,
+    description: project.summary,
+    path: `/cinematography/${project.slug}`,
+    ogPublicId: project.coverImage?.publicId,
+  });
+}
+
+export default function CinematographyProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<ProjectDetailSkeleton />}>
+      <ProjectDetailContent params={params} discipline="cinematography" />
+    </Suspense>
+  );
+}
+</file>
+
+<file path="src/app/cinematography/page.tsx">
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PageShell } from "@/components/layout/PageShell";
+import { CategoryFilter } from "@/components/work/CategoryFilter";
+import { FilteredProjectsView } from "@/components/work/FilteredProjectsView";
+import { getProjectsByDiscipline } from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Cinematography",
+  description:
+    "Cinematography, showreels, and documentary films by Sarthak Rajkunwar Bharija.",
+  path: "/cinematography",
+});
+
+async function CinematographyList() {
+  const projects = await getProjectsByDiscipline("cinematography");
+  const categories = Array.from(
+    new Set(projects.map((p) => p.category).filter(Boolean))
+  ) as string[];
+
+  return (
+    <>
+      {categories.length > 1 && (
+        <CategoryFilter categories={categories} basePath="/cinematography" />
+      )}
+      <FilteredProjectsView projects={projects} discipline="cinematography" />
+    </>
+  );
+}
+
+export default function CinematographyPage() {
+  return (
+    <PageShell>
+      <h1 className="sr-only">Cinematography</h1>
+      <Suspense
+        fallback={
+          <div className="flex flex-col gap-5">
+            <div className="aspect-video w-full animate-pulse rounded-xl bg-surface-subtle" />
+            <div className="aspect-video w-full animate-pulse rounded-xl bg-surface-subtle" />
+          </div>
+        }
+      >
+        <CinematographyList />
+      </Suspense>
+    </PageShell>
+  );
+}
+</file>
+
+<file path="src/app/contact/page.tsx">
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { PageShell } from "@/components/layout/PageShell";
+import { siteConfig } from "@/content/site";
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Contact",
+  description: `Inquiries, commissions, and collaborations — ${siteConfig.brandName}.`,
+  path: "/contact",
+});
+
+export default function ContactPage() {
+  return (
+    <PageShell
+      title="Contact"
+      subtitle={siteConfig.availabilityNote}
+    >
+      <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+        <div className="space-y-6 md:col-span-5">
+          <div>
+            <h2 className="text-xs uppercase tracking-widest text-ink-muted">
+              Direct Email
+            </h2>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="mt-2 inline-block text-base text-foreground underline decoration-border underline-offset-4 hover:text-primary"
+            >
+              {siteConfig.email}
+            </a>
+          </div>
+
+          <div>
+            <h2 className="text-xs uppercase tracking-widest text-ink-muted">
+              Based In
+            </h2>
+            <p className="mt-2 text-sm text-foreground">{siteConfig.location}</p>
+          </div>
+        </div>
+
+        <div className="md:col-span-7">
+          <ContactForm />
+        </div>
+      </div>
+    </PageShell>
+  );
+}
+</file>
+
+<file path="src/app/photography/[slug]/not-found.tsx">
+import Link from "next/link";
+
+export default function PhotographyNotFound() {
+  return (
+    <div className="mx-auto flex max-w-2xl flex-col items-start px-6 py-24">
+      <p className="text-xs uppercase tracking-widest text-primary">404</p>
+      <h1 className="mt-2 font-serif text-3xl text-foreground">
+        Series not found
+      </h1>
+      <p className="mt-3 text-sm text-ink-muted">
+        This photography series does not exist or has been archived.
+      </p>
+      <Link
+        href="/photography"
+        className="mt-6 border border-border px-4 py-2 text-xs uppercase tracking-widest text-foreground hover:border-primary hover:text-primary"
+      >
+        Back to Photography
+      </Link>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/photography/[slug]/page.tsx">
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { ProjectDetailContent } from "@/components/work/ProjectDetailContent";
+import { ProjectDetailSkeleton } from "@/components/work/ProjectDetailSkeleton";
+import {
+  getProjectByDisciplineAndSlug,
+  getSlugsByDiscipline,
+} from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
+
+export async function generateStaticParams() {
+  const slugs = await getSlugsByDiscipline("photography");
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectByDisciplineAndSlug("photography", slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  return createPageMetadata({
+    title: project.title,
+    description: project.summary,
+    path: `/photography/${project.slug}`,
+    ogPublicId: project.coverImage?.publicId,
+  });
+}
+
+export default function PhotographyProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<ProjectDetailSkeleton />}>
+      <ProjectDetailContent params={params} discipline="photography" />
+    </Suspense>
+  );
+}
+</file>
+
+<file path="src/app/photography/page.tsx">
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PageShell } from "@/components/layout/PageShell";
+import { CategoryFilter } from "@/components/work/CategoryFilter";
+import { FilteredProjectsView } from "@/components/work/FilteredProjectsView";
+import { getProjectsByDiscipline } from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Photography",
+  description:
+    "Documentary, architectural, and editorial photography by Sarthak Rajkunwar Bharija.",
+  path: "/photography",
+});
+
+async function PhotographyList() {
+  const projects = await getProjectsByDiscipline("photography");
+  const categories = Array.from(
+    new Set(projects.map((p) => p.category).filter(Boolean))
+  ) as string[];
+
+  return (
+    <>
+      {categories.length > 1 && (
+        <CategoryFilter categories={categories} basePath="/photography" />
+      )}
+      <FilteredProjectsView projects={projects} discipline="photography" />
+    </>
+  );
+}
+
+export default function PhotographyPage() {
+  return (
+    <PageShell
+      title="Photography"
+      subtitle="Documentary, architectural, and editorial still frames presented in their original proportions."
+    >
+      <Suspense fallback={null}>
+        <PhotographyList />
+      </Suspense>
+    </PageShell>
+  );
+}
+</file>
+
+<file path="src/app/error.tsx">
+"use client";
+
+export default function GlobalError({
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  return (
+    <div className="mx-auto flex max-w-2xl flex-col items-start px-6 py-24">
+      <h1 className="font-serif text-3xl text-foreground">
+        Something went wrong
+      </h1>
+      <p className="mt-3 text-sm text-ink-muted">
+        An unexpected error occurred while rendering this page.
+      </p>
+      <button
+        type="button"
+        onClick={reset}
+        className="mt-6 bg-primary px-5 py-2 text-xs uppercase tracking-widest text-background"
+      >
+        Try Again
+      </button>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/loading.tsx">
+export default function Loading() {
+  return (
+    <div className="mx-auto w-full max-w-6xl px-6 py-16">
+      <div className="h-8 w-48 animate-pulse bg-surface-subtle" />
+      <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
+        <div className="aspect-[3/2] animate-pulse border border-border bg-surface-subtle" />
+        <div className="aspect-[3/2] animate-pulse border border-border bg-surface-subtle" />
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/not-found.tsx">
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <div className="mx-auto flex max-w-2xl flex-col items-start px-6 py-24">
+      <p className="text-xs uppercase tracking-widest text-primary">404</p>
+      <h1 className="mt-2 font-serif text-3xl text-foreground">
+        Page not found
+      </h1>
+      <p className="mt-3 text-sm text-ink-muted">
+        The requested page could not be located.
+      </p>
+      <Link
+        href="/cinematography"
+        className="mt-6 border border-border px-4 py-2 text-xs uppercase tracking-widest text-foreground hover:border-primary hover:text-primary"
+      >
+        Return to Cinematography
+      </Link>
+    </div>
+  );
+}
+</file>
+
+<file path="src/app/robots.ts">
+import type { MetadataRoute } from "next";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: "/api/",
+    },
+    sitemap: `${SITE_URL}/sitemap.xml`,
+  };
+}
+</file>
+
+<file path="src/app/sitemap.ts">
+import type { MetadataRoute } from "next";
+import { getDetailProjects } from "@/content";
+import { getProjectHref } from "@/lib/project-routes";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const staticRoutes = [
+    "/cinematography",
+    "/photography",
+    "/ai-videography",
+    "/contact",
+  ].map((route) => ({
+    url: `${SITE_URL}${route}`,
+    lastModified: new Date(),
+  }));
+
+  const projects = await getDetailProjects();
+  const projectRoutes = projects.map((project) => ({
+    url: `${SITE_URL}${getProjectHref(project)}`,
+    lastModified: new Date(),
+  }));
+
+  return [...staticRoutes, ...projectRoutes];
+}
+</file>
+
+<file path="src/components/admin/AdminLoginForm.tsx">
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { authClient } from "@/lib/auth/client";
+
+export function AdminLoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const isUnauthorized = searchParams.get("error") === "unauthorized";
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(
+    isUnauthorized
+      ? "This account is not authorised to access the owner dashboard."
+      : ""
+  );
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      const { error: signInError } = await authClient.signIn.email({
+        email: email.trim(),
+        password,
+      });
+
+      if (signInError) {
+        setError(signInError.message || "Invalid email or password.");
+        setLoading(false);
+        return;
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch {
+      setError("Unable to sign in right now. Please try again.");
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="w-full max-w-sm space-y-8">
+      <div className="space-y-2 text-center">
+        <p className="font-serif text-2xl italic uppercase tracking-[0.05em] text-foreground">
+          Sarthak Rajkunwar Bharija
+        </p>
+        <h1 className="text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+          Owner Sign In
+        </h1>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <div>
+          <label
+            htmlFor="admin-email"
+            className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+          >
+            Email
+          </label>
+          <input
+            id="admin-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="admin-password"
+            className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+          >
+            Password
+          </label>
+          <div className="relative mt-2">
+            <input
+              id="admin-password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-lg border border-border bg-background py-2.5 pr-16 pl-3.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              className="absolute inset-y-0 right-2 my-auto px-2 py-1 text-[11px] uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-primary"
+            >
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-full bg-primary px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-opacity hover:opacity-90 disabled:opacity-50"
+        >
+          {loading ? "Signing in..." : "Sign In"}
+        </button>
+
+        <div aria-live="polite" className="min-h-5 text-center text-xs">
+          {error && <p className="text-primary">{error}</p>}
+        </div>
+      </form>
+
+      <div className="flex flex-col items-center gap-3 text-center">
+        <Link
+          href="/admin/forgot-password"
+          className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary"
+        >
+          Forgot password?
+        </Link>
+        <Link
+          href="/cinematography"
+          className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary"
+        >
+          &larr; Back to Portfolio
+        </Link>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/admin/AdminSignOutButton.tsx">
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { authClient } from "@/lib/auth/client";
+
+export function AdminSignOutButton() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
+  async function handleSignOut() {
+    setLoading(true);
+    try {
+      await authClient.signOut();
+    } finally {
+      router.push("/admin/login");
+      router.refresh();
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleSignOut}
+      disabled={loading}
+      className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary disabled:opacity-50"
+    >
+      {loading ? "Signing out..." : "Sign Out"}
+    </button>
+  );
+}
+</file>
+
+<file path="src/components/admin/ForgotPasswordForm.tsx">
+"use client";
+
+import Link from "next/link";
+import { useState, type FormEvent } from "react";
+import { requestOwnerPasswordReset } from "@/actions/auth";
+
+export function ForgotPasswordForm() {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setStatus("idle");
+    setMessage("");
+
+    try {
+      const result = await requestOwnerPasswordReset({ email });
+      setStatus(result.ok ? "success" : "error");
+      setMessage(result.message);
+      if (result.ok) {
+        setEmail("");
+      }
+    } catch {
+      setStatus("error");
+      setMessage("Unable to process request right now. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="w-full max-w-sm space-y-8">
+      <div className="space-y-2 text-center">
+        <p className="font-serif text-2xl italic uppercase tracking-[0.05em] text-foreground">
+          Sarthak Rajkunwar Bharija
+        </p>
+        <h1 className="text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+          Password Setup &amp; Recovery
+        </h1>
+        <p className="pt-1 text-xs leading-relaxed text-ink-muted">
+          Enter your administrator email to receive a single-use password link.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+        <div>
+          <label
+            htmlFor="forgot-email"
+            className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+          >
+            Email
+          </label>
+          <input
+            id="forgot-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-full bg-primary px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-opacity hover:opacity-90 disabled:opacity-50"
+        >
+          {loading ? "Sending..." : "Send Reset Link"}
+        </button>
+
+        <div aria-live="polite" className="min-h-5 text-center text-xs">
+          {message && (
+            <p className={status === "error" ? "text-primary" : "text-ink-muted"}>
+              {message}
+            </p>
+          )}
+        </div>
+      </form>
+
+      <div className="text-center">
+        <Link
+          href="/admin/login"
+          className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary"
+        >
+          &larr; Back to Sign In
+        </Link>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/admin/ResetPasswordForm.tsx">
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { resetOwnerPassword } from "@/actions/auth";
+
+export function ResetPasswordForm() {
+  const searchParams = useSearchParams();
+  const token = searchParams.get("token") ?? "";
+  const urlError = searchParams.get("error");
+
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showNew, setShowNew] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  const hasInvalidToken = Boolean(urlError) || token.trim().length === 0;
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setStatus("idle");
+    setMessage("");
+
+    try {
+      const result = await resetOwnerPassword({
+        token,
+        newPassword,
+        confirmPassword,
+      });
+      setStatus(result.ok ? "success" : "error");
+      setMessage(result.message);
+      if (result.ok) {
+        setNewPassword("");
+        setConfirmPassword("");
+      }
+    } catch {
+      setStatus("error");
+      setMessage("Unable to update password right now. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="w-full max-w-sm space-y-8">
+      <div className="space-y-2 text-center">
+        <p className="font-serif text-2xl italic uppercase tracking-[0.05em] text-foreground">
+          Sarthak Rajkunwar Bharija
+        </p>
+        <h1 className="text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+          Set New Password
+        </h1>
+      </div>
+
+      {hasInvalidToken ? (
+        <div className="space-y-5 text-center">
+          <p className="text-xs leading-relaxed text-primary">
+            This password link is invalid or has expired. Please request a new
+            single-use link.
+          </p>
+          <Link
+            href="/admin/forgot-password"
+            className="inline-block rounded-full bg-primary px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-opacity hover:opacity-90"
+          >
+            Request New Link
+          </Link>
+        </div>
+      ) : status === "success" ? (
+        <div className="space-y-5 text-center">
+          <p className="text-xs leading-relaxed text-ink-muted">{message}</p>
+          <Link
+            href="/admin/login"
+            className="inline-block rounded-full bg-primary px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-opacity hover:opacity-90"
+          >
+            Return to Sign In
+          </Link>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+          <div>
+            <label
+              htmlFor="new-password"
+              className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+            >
+              New Password
+            </label>
+            <div className="relative mt-2">
+              <input
+                id="new-password"
+                name="newPassword"
+                type={showNew ? "text" : "password"}
+                autoComplete="new-password"
+                required
+                minLength={8}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="w-full rounded-lg border border-border bg-background py-2.5 pr-16 pl-3.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowNew((prev) => !prev)}
+                aria-label={showNew ? "Hide new password" : "Show new password"}
+                aria-pressed={showNew}
+                className="absolute inset-y-0 right-2 my-auto px-2 py-1 text-[11px] uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-primary"
+              >
+                {showNew ? "Hide" : "Show"}
+              </button>
+            </div>
+            <p className="mt-1.5 text-[11px] text-ink-muted">
+              Minimum 8 characters, including uppercase, lowercase, and a number
+              or symbol.
+            </p>
+          </div>
+
+          <div>
+            <label
+              htmlFor="confirm-password"
+              className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+            >
+              Confirm Password
+            </label>
+            <div className="relative mt-2">
+              <input
+                id="confirm-password"
+                name="confirmPassword"
+                type={showConfirm ? "text" : "password"}
+                autoComplete="new-password"
+                required
+                minLength={8}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-full rounded-lg border border-border bg-background py-2.5 pr-16 pl-3.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirm((prev) => !prev)}
+                aria-label={
+                  showConfirm ? "Hide confirm password" : "Show confirm password"
+                }
+                aria-pressed={showConfirm}
+                className="absolute inset-y-0 right-2 my-auto px-2 py-1 text-[11px] uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-primary"
+              >
+                {showConfirm ? "Hide" : "Show"}
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-full bg-primary px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-opacity hover:opacity-90 disabled:opacity-50"
+          >
+            {loading ? "Saving..." : "Set Password"}
+          </button>
+
+          <div aria-live="polite" className="min-h-5 text-center text-xs">
+            {status === "error" && message && (
+              <p className="text-primary">{message}</p>
+            )}
+          </div>
+        </form>
+      )}
+
+      <div className="text-center">
+        <Link
+          href="/admin/login"
+          className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary"
+        >
+          &larr; Back to Sign In
+        </Link>
+      </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/contact/ContactForm.tsx">
+"use client";
+
+import { useState, type FormEvent } from "react";
+
+type FormStatus = "idle" | "submitting" | "success" | "error";
+
+export function ContactForm() {
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [feedback, setFeedback] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("submitting");
+    setFeedback("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: String(formData.get("name") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      subject: String(formData.get("subject") ?? ""),
+      message: String(formData.get("message") ?? ""),
+      website: String(formData.get("website") ?? ""),
+    };
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = (await response.json()) as { message?: string };
+
+      if (!response.ok) {
+        setStatus("error");
+        setFeedback(
+          data.message ?? "Unable to send inquiry. Please check your entries."
+        );
+        return;
+      }
+
+      setStatus("success");
+      setFeedback(
+        data.message ?? "Thank you. Your inquiry has been received."
+      );
+      form.reset();
+    } catch {
+      setStatus("error");
+      setFeedback("Network error. Please try again or email directly.");
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+      {/* Honeypot field */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <div>
+        <label
+          htmlFor="name"
+          className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+        >
+          Name
+        </label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          minLength={2}
+          maxLength={100}
+          className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor="email"
+          className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+        >
+          Email
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          maxLength={160}
+          className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor="subject"
+          className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+        >
+          Subject
+        </label>
+        <input
+          id="subject"
+          name="subject"
+          type="text"
+          required
+          minLength={2}
+          maxLength={150}
+          className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label
+          htmlFor="message"
+          className="block text-[11px] uppercase tracking-[0.16em] text-ink-muted"
+        >
+          Message
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows={5}
+          required
+          minLength={10}
+          maxLength={4000}
+          className="mt-2 w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground transition-colors focus:border-primary focus:outline-none"
+        />
+      </div>
+
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="rounded-full bg-primary px-7 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-opacity hover:opacity-90 disabled:opacity-50"
+      >
+        {status === "submitting" ? "Sending..." : "Send Inquiry"}
+      </button>
+
+      <div aria-live="polite" className="min-h-5 text-xs">
+        {feedback && (
+          <p className={status === "error" ? "text-primary" : "text-ink-muted"}>
+            {feedback}
+          </p>
+        )}
+      </div>
+    </form>
+  );
+}
+</file>
+
+<file path="src/components/layout/BackToTop.tsx">
+"use client";
+
+export function BackToTop() {
+  const handleClick = () => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReduced ? "auto" : "smooth",
+    });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      className="inline-flex items-center gap-1.5 text-xs tracking-[0.08em] text-ink-muted transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    >
+      <span aria-hidden="true">&uarr;</span>
+      <span>Back to Top</span>
+    </button>
+  );
+}
+</file>
+
+<file path="src/components/layout/MobileNav.tsx">
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { NavItem } from "@/types/site";
+
+interface MobileNavProps {
+  nav: NavItem[];
+}
+
+export function MobileNav({ nav }: MobileNavProps) {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  return (
+    <div className="sm:hidden">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="mobile-navigation"
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        onClick={() => setOpen((prev) => !prev)}
+        className="px-2 py-1 text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary"
+      >
+        {open ? "Close" : "Menu"}
+      </button>
+
+      {open && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="absolute inset-x-0 top-full z-40 border-b border-border bg-background px-4 py-4 shadow-sm"
+        >
+          <ul className="flex flex-col gap-3">
+            {nav.map((item) => {
+              const isActive =
+                pathname === item.href ||
+                pathname.startsWith(`${item.href}/`);
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`block py-1 text-xs uppercase tracking-[0.16em] transition-colors ${
+                      isActive
+                        ? "font-medium text-primary"
+                        : "text-ink-muted hover:text-foreground"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/layout/NavLinks.tsx">
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { NavItem } from "@/types/site";
+
+interface NavLinksProps {
+  nav: NavItem[];
+}
+
+export function NavLinks({ nav }: NavLinksProps) {
+  const pathname = usePathname();
+
+  return (
+    <nav aria-label="Primary" className="hidden sm:block">
+      <ul className="flex flex-wrap items-center gap-6 md:gap-8">
+        {nav.map((item) => {
+          const isActive =
+            pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+          return (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`text-[11px] uppercase tracking-[0.16em] transition-colors duration-200 ${
+                  isActive
+                    ? "font-medium text-primary"
+                    : "text-ink-muted hover:text-foreground"
+                }`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+</file>
+
+<file path="src/components/layout/PageShell.tsx">
+import type { ReactNode } from "react";
+
+interface PageShellProps {
+  title?: string;
+  subtitle?: string;
+  children: ReactNode;
+}
+
+export function PageShell({ title, subtitle, children }: PageShellProps) {
+  return (
+    <section className="mx-auto w-full max-w-[1440px] px-4 pb-6 sm:px-6 md:px-8">
+      {(title || subtitle) && (
+        <header className="mb-6 pt-2">
+          {title && (
+            <h1 className="font-serif text-2xl tracking-tight text-foreground sm:text-3xl">
+              {title}
+            </h1>
+          )}
+          {subtitle && (
+            <p className="mt-1.5 max-w-2xl text-xs leading-relaxed tracking-wide text-ink-muted sm:text-sm">
+              {subtitle}
+            </p>
+          )}
+        </header>
+      )}
+      {children}
+    </section>
+  );
+}
+</file>
+
+<file path="src/components/layout/SiteFooter.tsx">
+import { siteConfig } from "@/content/site";
+import { BackToTop } from "./BackToTop";
+
+const COPYRIGHT_YEAR = 2026;
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-auto w-full bg-background">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-5 px-4 py-14 text-center sm:px-6 sm:py-20 md:px-8">
+        <BackToTop />
+
+        <div className="flex flex-wrap items-center justify-center gap-6">
+          {siteConfig.socials.map((social) => (
+            <a
+              key={social.platform}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-serif text-sm italic tracking-wide text-ink-muted transition-colors duration-200 hover:text-primary"
+            >
+              {social.label}
+            </a>
+          ))}
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="font-serif text-sm italic tracking-wide text-ink-muted transition-colors duration-200 hover:text-primary"
+          >
+            Email
+          </a>
+        </div>
+
+        <p className="text-[11px] tracking-[0.08em] text-ink-muted/80">
+          &copy; {COPYRIGHT_YEAR} {siteConfig.brandName}
+        </p>
+      </div>
+    </footer>
+  );
+}
+</file>
+
+<file path="src/components/layout/SiteHeader.tsx">
+import Link from "next/link";
+import { siteConfig } from "@/content/site";
+import { MobileNav } from "./MobileNav";
+import { NavLinks } from "./NavLinks";
+
+export function SiteHeader() {
+  return (
+    <header className="relative w-full bg-background">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-5 sm:px-6 md:px-8">
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            href="/cinematography"
+            className="font-serif text-xl italic uppercase tracking-[0.05em] text-foreground transition-colors duration-200 hover:text-primary sm:text-2xl"
+          >
+            {siteConfig.brandName}
+          </Link>
+
+          <MobileNav nav={siteConfig.nav} />
+        </div>
+
+        <div className="mt-2.5">
+          <NavLinks nav={siteConfig.nav} />
+        </div>
+      </div>
+    </header>
+  );
+}
+</file>
+
+<file path="src/components/layout/SkipLink.tsx">
+export function SkipLink() {
+  return (
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
+    >
+      Skip to main content
+    </a>
+  );
+}
+</file>
+
+<file path="src/components/media/CloudinaryImage.tsx">
+import Image from "next/image";
+import {
+  cloudinaryLoader,
+  getCloudinaryBlurUrl,
+  isCloudinaryConfigured,
+} from "@/lib/cloudinary";
+import type { CloudinaryAsset } from "@/types/media";
+
+interface CloudinaryImageProps {
+  asset: CloudinaryAsset;
+  sizes: string;
+  priority?: boolean;
+  fill?: boolean;
+  className?: string;
+}
+
+export function CloudinaryImage({
+  asset,
+  sizes,
+  priority = false,
+  fill = false,
+  className = "h-auto w-full object-cover",
+}: CloudinaryImageProps) {
+  if (!isCloudinaryConfigured()) {
+    return (
+      <div
+        role="img"
+        aria-label={asset.alt}
+        style={
+          fill ? undefined : { aspectRatio: `${asset.width} / ${asset.height}` }
+        }
+        className={`flex w-full items-center justify-center bg-surface-subtle p-6 text-center text-xs text-ink-muted ${
+          fill ? "h-full" : ""
+        }`}
+      >
+        <div className="max-w-md space-y-1">
+          <p className="font-serif text-sm italic text-foreground/80">
+            {asset.alt}
+          </p>
+          <p className="text-[11px] tracking-wide text-ink-muted/75">
+            Placeholder · {asset.publicId} ({asset.width}&times;{asset.height})
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const blurUrl = getCloudinaryBlurUrl(asset.publicId);
+
+  if (fill) {
+    return (
+      <Image
+        loader={cloudinaryLoader}
+        src={asset.publicId}
+        alt={asset.alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        placeholder={blurUrl ? "blur" : "empty"}
+        blurDataURL={blurUrl || undefined}
+        className={className}
+      />
+    );
+  }
+
+  return (
+    <Image
+      loader={cloudinaryLoader}
+      src={asset.publicId}
+      alt={asset.alt}
+      width={asset.width}
+      height={asset.height}
+      sizes={sizes}
+      priority={priority}
+      placeholder={blurUrl ? "blur" : "empty"}
+      blurDataURL={blurUrl || undefined}
+      className={className}
+    />
+  );
+}
+</file>
+
+<file path="src/components/media/LightboxModal.tsx">
+"use client";
+
+import { useEffect, useId, useRef } from "react";
+import type { CloudinaryAsset } from "@/types/media";
+import { CloudinaryImage } from "./CloudinaryImage";
+
+interface LightboxModalProps {
+  assets: CloudinaryAsset[];
+  activeIndex: number | null;
+  onClose: () => void;
+  onNavigate: (nextIndex: number) => void;
+}
+
+export function LightboxModal({
+  assets,
+  activeIndex,
+  onClose,
+  onNavigate,
+}: LightboxModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const isOpen =
+    activeIndex !== null && activeIndex >= 0 && activeIndex < assets.length;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
+
+  // Sync React state when browser closes native <dialog> via Esc or light-dismiss
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const handleClose = () => {
+      onClose();
+    };
+
+    dialog.addEventListener("close", handleClose);
+    return () => dialog.removeEventListener("close", handleClose);
+  }, [onClose]);
+
+  // Fallback for browsers without <dialog closedby="any"> (e.g. Safari)
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+
+    let pressedOutside = false;
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      );
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) {
+        dialog.close();
+      }
+    };
+
+    dialog.addEventListener("pointerdown", onPointerDown);
+    dialog.addEventListener("pointerup", onPointerUp);
+    return () => {
+      dialog.removeEventListener("pointerdown", onPointerDown);
+      dialog.removeEventListener("pointerup", onPointerUp);
+    };
+  }, []);
+
+  // Arrow key navigation while open
+  useEffect(() => {
+    if (!isOpen || activeIndex === null) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft" && activeIndex > 0) {
+        onNavigate(activeIndex - 1);
+      } else if (event.key === "ArrowRight" && activeIndex < assets.length - 1) {
+        onNavigate(activeIndex + 1);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, activeIndex, assets.length, onNavigate]);
+
+  const current = isOpen && activeIndex !== null ? assets[activeIndex] : null;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
+      aria-labelledby={titleId}
+      className="m-auto max-h-[92vh] w-full max-w-5xl rounded-xl bg-background p-4 text-foreground shadow-none outline-none sm:p-6"
+    >
+      {current && activeIndex !== null && (
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+            <h1 id={titleId} className="sr-only">
+              {current.alt}
+            </h1>
+            <span>
+              {activeIndex + 1} / {assets.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              className="px-2 py-1 text-foreground transition-colors hover:text-primary"
+            >
+              Close
+            </button>
+          </div>
+
+          <div className="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-lg bg-surface-subtle">
+            <CloudinaryImage
+              asset={current}
+              sizes="95vw"
+              priority
+              className="max-h-[70vh] w-auto object-contain"
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <button
+              type="button"
+              disabled={activeIndex === 0}
+              onClick={() => onNavigate(activeIndex - 1)}
+              className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary disabled:opacity-30"
+            >
+              &larr; Prev
+            </button>
+
+            {current.caption && (
+              <p className="text-center text-xs text-ink-muted">
+                {current.caption}
+              </p>
+            )}
+
+            <button
+              type="button"
+              disabled={activeIndex === assets.length - 1}
+              onClick={() => onNavigate(activeIndex + 1)}
+              className="text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary disabled:opacity-30"
+            >
+              Next &rarr;
+            </button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}
+</file>
+
+<file path="src/components/media/MediaGrid.tsx">
+"use client";
+
+import { useState } from "react";
+import type { CloudinaryAsset } from "@/types/media";
+import { CloudinaryImage } from "./CloudinaryImage";
+import { LightboxModal } from "./LightboxModal";
+
+interface MediaGridProps {
+  assets: CloudinaryAsset[];
+}
+
+export function MediaGrid({ assets }: MediaGridProps) {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  return (
+    <>
+      <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-6">
+        {assets.map((asset, index) => (
+          <figure key={asset.publicId} className="group">
+            <button
+              type="button"
+              onClick={() => setActiveIndex(index)}
+              aria-label={`View ${asset.alt}`}
+              className="block w-full overflow-hidden rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <CloudinaryImage
+                asset={asset}
+                sizes="(max-width: 768px) 100vw, 48vw"
+                priority={index < 2}
+                className="h-auto w-full object-cover"
+              />
+            </button>
+            {asset.caption && (
+              <figcaption className="mt-2 px-0.5 text-xs text-ink-muted">
+                {asset.caption}
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+
+      <LightboxModal
+        assets={assets}
+        activeIndex={activeIndex}
+        onClose={() => setActiveIndex(null)}
+        onNavigate={setActiveIndex}
+      />
+    </>
+  );
+}
+</file>
+
+<file path="src/components/media/YouTubePlayer.tsx">
+import { buildYouTubeEmbedUrl } from "@/lib/youtube";
+import type { YouTubeVideo } from "@/types/media";
+
+interface YouTubePlayerProps {
+  video: YouTubeVideo;
+}
+
+export function YouTubePlayer({ video }: YouTubePlayerProps) {
+  let embedUrl: string | null = null;
+  try {
+    embedUrl = buildYouTubeEmbedUrl(video.videoId);
+  } catch {
+    embedUrl = null;
+  }
+
+  if (!embedUrl) {
+    return (
+      <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-surface-subtle p-6 text-center text-sm text-ink-muted">
+        Video is currently unavailable for embedding.
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-surface-subtle">
+      <iframe
+        src={embedUrl}
+        title={video.title}
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowFullScreen
+        className="h-full w-full border-0"
+      />
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/media/YouTubeThumbnailImage.tsx">
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { getYouTubePosterUrl } from "@/lib/youtube";
+
+interface YouTubeThumbnailImageProps {
+  videoId: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}
+
+export function YouTubeThumbnailImage({
+  videoId,
+  alt,
+  sizes,
+  priority = false,
+  className = "object-cover",
+}: YouTubeThumbnailImageProps) {
+  const [quality, setQuality] = useState<"maxresdefault" | "hqdefault" | "error">(
+    "maxresdefault"
+  );
+
+  if (quality === "error") {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className="flex h-full w-full items-center justify-center bg-surface-subtle p-6 text-center text-xs text-ink-muted"
+      >
+        <span className="font-serif text-sm italic text-foreground/80">
+          {alt}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={getYouTubePosterUrl(videoId, quality)}
+      alt={alt}
+      fill
+      sizes={sizes}
+      priority={priority}
+      className={className}
+      onError={() => {
+        setQuality((prev) =>
+          prev === "maxresdefault" ? "hqdefault" : "error"
+        );
+      }}
+    />
+  );
+}
+</file>
+
+<file path="src/components/work/CategoryFilter.tsx">
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+
+interface CategoryFilterProps {
+  categories: string[];
+  basePath: string;
+}
+
+export function CategoryFilter({ categories, basePath }: CategoryFilterProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const active = searchParams.get("category") ?? "all";
+
+  const handleSelect = (category: string) => {
+    const url =
+      category === "all"
+        ? basePath
+        : `${basePath}?category=${encodeURIComponent(category)}`;
+    router.push(url, { scroll: false });
+  };
+
+  return (
+    <div
+      role="group"
+      aria-label="Filter by category"
+      className="mb-8 flex flex-wrap items-center gap-5"
+    >
+      {["all", ...categories].map((category) => {
+        const isActive = active === category;
+        return (
+          <button
+            key={category}
+            type="button"
+            aria-pressed={isActive}
+            onClick={() => handleSelect(category)}
+            className={`pb-1 text-[11px] uppercase tracking-[0.16em] transition-colors duration-200 ${
+              isActive
+                ? "border-b border-primary font-medium text-primary"
+                : "text-ink-muted hover:text-foreground"
+            }`}
+          >
+            {category}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/work/CreditsList.tsx">
+import type { ProjectCredit } from "@/types/project";
+
+interface CreditsListProps {
+  credits?: ProjectCredit[];
+}
+
+export function CreditsList({ credits }: CreditsListProps) {
+  if (!credits || credits.length === 0) return null;
+
+  return (
+    <dl className="grid grid-cols-1 gap-4 border-t border-border pt-6 sm:grid-cols-2 md:grid-cols-3">
+      {credits.map((credit) => (
+        <div key={`${credit.role}-${credit.name}`}>
+          <dt className="text-xs uppercase tracking-widest text-ink-muted">
+            {credit.role}
+          </dt>
+          <dd className="mt-1 text-sm text-foreground">
+            {credit.url ? (
+              <a
+                href={credit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-border underline-offset-4 hover:text-primary"
+              >
+                {credit.name}
+              </a>
+            ) : (
+              credit.name
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+</file>
+
+<file path="src/components/work/FilteredProjectsView.tsx">
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { CloudinaryImage } from "@/components/media/CloudinaryImage";
+import { LightboxModal } from "@/components/media/LightboxModal";
+import { ProjectCard } from "@/components/work/ProjectCard";
+import type { CloudinaryAsset } from "@/types/media";
+import type { Discipline, Project } from "@/types/project";
+
+interface FilteredProjectsViewProps {
+  projects: Project[];
+  discipline: Discipline;
+}
+
+export function FilteredProjectsView({
+  projects,
+  discipline,
+}: FilteredProjectsViewProps) {
+  const searchParams = useSearchParams();
+  const activeCategory = searchParams.get("category") ?? "all";
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const filtered =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
+  if (discipline === "photography") {
+    const standaloneAssets: CloudinaryAsset[] = filtered
+      .filter((p) => !p.hasDetailPage && p.coverImage)
+      .map((p) => ({
+        ...p.coverImage!,
+        caption: p.year ? `${p.title} (${p.year})` : p.title,
+      }));
+
+    return (
+      <>
+        <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-6">
+          {filtered.map((project, index) => {
+            if (project.hasDetailPage) {
+              return (
+                <ProjectCard
+                  key={project.slug}
+                  project={project}
+                  variant="natural"
+                  priority={index < 2}
+                />
+              );
+            }
+
+            if (!project.coverImage) return null;
+
+            const assetIndex = standaloneAssets.findIndex(
+              (a) => a.publicId === project.coverImage!.publicId
+            );
+
+            return (
+              <article key={project.slug} className="group">
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(assetIndex)}
+                  aria-label={
+                    project.year
+                      ? `View ${project.title} (${project.year})`
+                      : `View ${project.title}`
+                  }
+                  className="relative block w-full overflow-hidden rounded-xl bg-surface-subtle text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  <CloudinaryImage
+                    asset={project.coverImage}
+                    sizes="(max-width: 768px) 100vw, 48vw"
+                    priority={index < 2}
+                    className="h-auto w-full object-cover"
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                  />
+
+                  <div className="pointer-events-none absolute inset-x-0 top-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 sm:p-8">
+                    {project.year !== undefined && (
+                      <p className="text-xs tracking-[0.14em] text-white/90">
+                        {project.year}
+                      </p>
+                    )}
+                    <h2
+                      className={`font-serif text-2xl font-normal leading-tight tracking-wide text-white sm:text-3xl ${
+                        project.year !== undefined ? "mt-1.5" : ""
+                      }`}
+                    >
+                      {project.title}
+                    </h2>
+                  </div>
+                </button>
+              </article>
+            );
+          })}
+        </div>
+
+        <LightboxModal
+          assets={standaloneAssets}
+          activeIndex={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onNavigate={setLightboxIndex}
+        />
+      </>
+    );
+  }
+
+  // Cinematography & AI Videography: single-column near-full-width 16:9 clean thumbnails
+  return (
+    <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
+      {filtered.map((project, index) => (
+        <ProjectCard
+          key={project.slug}
+          project={project}
+          variant="cinematic"
+          priority={index === 0}
+        />
+      ))}
+    </div>
+  );
+}
+</file>
+
+<file path="src/components/work/ProjectCard.tsx">
+import Link from "next/link";
+import { CloudinaryImage } from "@/components/media/CloudinaryImage";
+import { YouTubeThumbnailImage } from "@/components/media/YouTubeThumbnailImage";
+import { getProjectHref } from "@/lib/project-routes";
+import { isCloudinaryConfigured } from "@/lib/cloudinary";
+import type { Project } from "@/types/project";
+
+interface ProjectCardProps {
+  project: Project;
+  priority?: boolean;
+  /** "cinematic" = 16:9 near-full-width frame; "natural" = preserves original image proportions */
+  variant?: "cinematic" | "natural";
+}
+
+export function ProjectCard({
+  project,
+  priority = false,
+  variant = "cinematic",
+}: ProjectCardProps) {
+  const href = getProjectHref(project);
+  const hasCustomCover =
+    Boolean(project.coverImage) && isCloudinaryConfigured();
+
+  return (
+    <article className="group">
+      <Link
+        href={href}
+        aria-label={
+          project.year ? `${project.title} (${project.year})` : project.title
+        }
+        className={`relative block w-full overflow-hidden rounded-xl bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+          variant === "cinematic" ? "aspect-video" : ""
+        }`}
+      >
+        {hasCustomCover && project.coverImage ? (
+          variant === "cinematic" ? (
+            <CloudinaryImage
+              asset={project.coverImage}
+              fill
+              sizes="(max-width: 768px) 100vw, 96vw"
+              priority={priority}
+              className="object-cover"
+            />
+          ) : (
+            <CloudinaryImage
+              asset={project.coverImage}
+              sizes="(max-width: 768px) 100vw, 48vw"
+              priority={priority}
+              className="h-auto w-full object-cover"
+            />
+          )
+        ) : project.video ? (
+          <YouTubeThumbnailImage
+            videoId={project.video.videoId}
+            alt={project.title}
+            sizes="(max-width: 768px) 100vw, 96vw"
+            priority={priority}
+          />
+        ) : project.coverImage ? (
+          <CloudinaryImage
+            asset={project.coverImage}
+            sizes="(max-width: 768px) 100vw, 48vw"
+            priority={priority}
+            className="h-auto w-full object-cover"
+          />
+        ) : null}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+        />
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 sm:p-8 md:p-10">
+          {project.year !== undefined && (
+            <p className="text-xs tracking-[0.14em] text-white/90">
+              {project.year}
+            </p>
+          )}
+          <h2
+            className={`max-w-xl font-serif text-2xl font-normal leading-tight tracking-wide text-white sm:text-3xl md:text-4xl ${
+              project.year !== undefined ? "mt-1.5" : ""
+            }`}
+          >
+            {project.title}
+          </h2>
+        </div>
+      </Link>
+    </article>
+  );
+}
+</file>
+
+<file path="src/components/work/ProjectDetailContent.tsx">
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PageShell } from "@/components/layout/PageShell";
+import { CloudinaryImage } from "@/components/media/CloudinaryImage";
+import { MediaGrid } from "@/components/media/MediaGrid";
+import { YouTubePlayer } from "@/components/media/YouTubePlayer";
+import { CreditsList } from "@/components/work/CreditsList";
+import { ProjectNav } from "@/components/work/ProjectNav";
+import {
+  getAdjacentProjects,
+  getProjectByDisciplineAndSlug,
+} from "@/content";
+import type { Discipline } from "@/types/project";
+
+const DISCIPLINE_LABEL: Record<Discipline, string> = {
+  cinematography: "Cinematography",
+  photography: "Photography",
+  "ai-videography": "AI Videography",
+};
+
+interface ProjectDetailContentProps {
+  params: Promise<{ slug: string }>;
+  discipline: Discipline;
+}
+
+export async function ProjectDetailContent({
+  params,
+  discipline,
+}: ProjectDetailContentProps) {
+  const { slug } = await params;
+  const project = await getProjectByDisciplineAndSlug(discipline, slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  const { previous, next } = await getAdjacentProjects(
+    project.slug,
+    discipline
+  );
+  const mediaFrames = project.snapshots ?? project.gallery;
+  const backLabel = DISCIPLINE_LABEL[discipline];
+
+  const metaParts = [
+    project.year !== undefined ? String(project.year) : null,
+    project.location ?? null,
+    project.client ?? null,
+  ].filter(Boolean);
+
+  return (
+    <PageShell>
+      <div className="mb-6">
+        <Link
+          href={`/${discipline}`}
+          className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-primary"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to {backLabel}</span>
+        </Link>
+      </div>
+
+      <header className="mb-8 space-y-2">
+        {metaParts.length > 0 && (
+          <p className="text-xs tracking-[0.14em] text-ink-muted">
+            {metaParts.join(" · ")}
+          </p>
+        )}
+        <h1 className="font-serif text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
+          {project.title}
+        </h1>
+        {project.summary && (
+          <p className="max-w-2xl pt-1 text-sm leading-relaxed text-ink-muted">
+            {project.summary}
+          </p>
+        )}
+      </header>
+
+      {project.video ? (
+        <div className="mb-12">
+          <YouTubePlayer video={project.video} />
+        </div>
+      ) : project.coverImage ? (
+        <div className="mb-12 overflow-hidden rounded-xl bg-surface-subtle">
+          <CloudinaryImage
+            asset={project.coverImage}
+            sizes="(max-width: 1024px) 100vw, 96vw"
+            priority
+          />
+        </div>
+      ) : null}
+
+      {mediaFrames && mediaFrames.length > 0 && (
+        <section aria-label="Stills and snapshots" className="mb-12">
+          <h2 className="mb-5 text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+            Stills &amp; Snapshots
+          </h2>
+          <MediaGrid assets={mediaFrames} />
+        </section>
+      )}
+
+      <CreditsList credits={project.credits} />
+      <ProjectNav previous={previous} next={next} />
+    </PageShell>
+  );
+}
+</file>
+
+<file path="src/components/work/ProjectDetailSkeleton.tsx">
+import { PageShell } from "@/components/layout/PageShell";
+
+export function ProjectDetailSkeleton() {
+  return (
+    <PageShell>
+      <div aria-busy="true" aria-label="Loading project">
+        <div className="mb-6 h-3.5 w-36 animate-pulse rounded bg-surface-subtle" />
+
+        <div className="mb-8 space-y-3">
+          <div className="h-3 w-28 animate-pulse rounded bg-surface-subtle" />
+          <div className="h-9 w-72 animate-pulse rounded bg-surface-subtle sm:w-96" />
+          <div className="h-4 w-full max-w-xl animate-pulse rounded bg-surface-subtle" />
+        </div>
+
+        <div className="mb-12 aspect-video w-full animate-pulse rounded-xl bg-surface-subtle" />
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+          <div className="aspect-[3/2] w-full animate-pulse rounded-xl bg-surface-subtle" />
+          <div className="aspect-[3/2] w-full animate-pulse rounded-xl bg-surface-subtle" />
+        </div>
+      </div>
+    </PageShell>
+  );
+}
+</file>
+
+<file path="src/components/work/ProjectNav.tsx">
+import Link from "next/link";
+import { getProjectHref } from "@/lib/project-routes";
+import type { Project } from "@/types/project";
+
+interface ProjectNavProps {
+  previous: Project | null;
+  next: Project | null;
+}
+
+export function ProjectNav({ previous, next }: ProjectNavProps) {
+  if (!previous && !next) return null;
+
+  return (
+    <nav
+      aria-label="Project navigation"
+      className="mt-16 flex items-center justify-between border-t border-border pt-6 text-xs uppercase tracking-widest"
+    >
+      <div>
+        {previous && (
+          <Link
+            href={getProjectHref(previous)}
+            className="text-ink-muted transition-colors hover:text-primary"
+          >
+            &larr; {previous.title}
+          </Link>
+        )}
+      </div>
+      <div>
+        {next && (
+          <Link
+            href={getProjectHref(next)}
+            className="text-ink-muted transition-colors hover:text-primary"
+          >
+            {next.title} &rarr;
+          </Link>
+        )}
+      </div>
+    </nav>
+  );
+}
+</file>
+
+<file path="src/content/index.ts">
+import "server-only";
+
+import {
+  getPublishedVideoBySlug,
+  getPublishedVideosByCategory,
+  getPublishedVideoSlugs,
+  type VideoDbCategory,
+} from "@/db/queries";
+import { photographyProjects } from "./photography";
+import type { Discipline, Project } from "@/types/project";
+
+function toVideoDbCategory(discipline: Discipline): VideoDbCategory | null {
+  if (discipline === "cinematography") return "cinematography";
+  if (discipline === "ai-videography") return "ai_videography";
+  return null;
+}
+
+export async function getProjectsByDiscipline(
+  discipline: Discipline
+): Promise<Project[]> {
+  const dbCategory = toVideoDbCategory(discipline);
+  if (dbCategory) {
+    return getPublishedVideosByCategory(dbCategory);
+  }
+
+  return photographyProjects
+    .filter((project) => project.discipline === discipline)
+    .sort((a, b) => a.order - b.order);
+}
+
+export async function getProjectByDisciplineAndSlug(
+  discipline: Discipline,
+  slug: string
+): Promise<Project | undefined> {
+  const dbCategory = toVideoDbCategory(discipline);
+  if (dbCategory) {
+    return getPublishedVideoBySlug(dbCategory, slug);
+  }
+
+  return photographyProjects.find(
+    (project) =>
+      project.discipline === discipline &&
+      project.slug === slug &&
+      project.hasDetailPage
+  );
+}
+
+export async function getSlugsByDiscipline(
+  discipline: Discipline
+): Promise<string[]> {
+  const dbCategory = toVideoDbCategory(discipline);
+  if (dbCategory) {
+    return getPublishedVideoSlugs(dbCategory);
+  }
+
+  return photographyProjects
+    .filter((p) => p.discipline === discipline && p.hasDetailPage)
+    .map((p) => p.slug);
+}
+
+export async function getDetailProjects(): Promise<Project[]> {
+  const [cine, ai] = await Promise.all([
+    getPublishedVideosByCategory("cinematography"),
+    getPublishedVideosByCategory("ai_videography"),
+  ]);
+  const photo = photographyProjects.filter((p) => p.hasDetailPage);
+  return [...cine, ...photo, ...ai];
+}
+
+export async function getAdjacentProjects(
+  slug: string,
+  discipline: Discipline
+): Promise<{ previous: Project | null; next: Project | null }> {
+  const projects = await getProjectsByDiscipline(discipline);
+  const pool = projects.filter((p) => p.hasDetailPage);
+  const index = pool.findIndex((p) => p.slug === slug);
+
+  if (index === -1) {
+    return { previous: null, next: null };
+  }
+
+  return {
+    previous: index > 0 ? pool[index - 1] : null,
+    next: index < pool.length - 1 ? pool[index + 1] : null,
+  };
+}
+</file>
+
+<file path="src/content/photography.ts">
+import type { Project } from "@/types/project";
+
+export const photographyProjects: Project[] = [
+  {
+    id: "photo-01",
+    slug: "quiet-horizons",
+    title: "Quiet Horizons",
+    discipline: "photography",
+    category: "documentary",
+    year: 2025,
+    location: "Ladakh, India",
+    featured: true,
+    order: 2,
+    summary:
+      "Placeholder photography series exploring high-altitude light, silence, and stillness.",
+    coverImage: {
+      publicId: "sample/photography/quiet-horizons-cover",
+      alt: "Minimalist landscape study from Quiet Horizons series",
+      width: 1600,
+      height: 1067,
+      gravity: "auto",
+    },
+    gallery: [
+      {
+        publicId: "sample/photography/quiet-horizons-01",
+        alt: "Mountain ridge at dawn",
+        width: 1600,
+        height: 1067,
+        caption: "Frame 01 — First light over the pass",
+      },
+      {
+        publicId: "sample/photography/quiet-horizons-02",
+        alt: "Monastery courtyard shadows",
+        width: 1200,
+        height: 1500,
+        caption: "Frame 02 — Courtyard geometry",
+      },
+    ],
+    credits: [{ role: "Photography", name: "Sarthak Rajkunwar Bharija" }],
+    hasDetailPage: true,
+  },
+  {
+    id: "photo-02",
+    slug: "concrete-and-monsoon",
+    title: "Concrete & Monsoon",
+    discipline: "photography",
+    category: "architecture",
+    year: 2024,
+    location: "Mumbai, India",
+    featured: true,
+    order: 4,
+    summary:
+      "Placeholder architectural study of brutalist facades under monsoon rain.",
+    coverImage: {
+      publicId: "sample/photography/concrete-monsoon-cover",
+      alt: "Architectural study in overcast monsoon light",
+      width: 1200,
+      height: 1500,
+      gravity: "center",
+    },
+    hasDetailPage: false,
+  },
+];
+</file>
+
+<file path="src/content/site.ts">
+import type { SiteConfig } from "@/types/site";
+
+export const siteConfig: SiteConfig = {
+  brandName: "Sarthak Rajkunwar Bharija",
+  tagline: "Cinematography, Photography & AI Videography",
+  description:
+    "Portfolio of Sarthak Rajkunwar Bharija — minimalist, media-first cinematography, photography, and AI videography.",
+  email: "hello@sarthakbharija.com",
+  location: "New Delhi / Mumbai, India",
+  availabilityNote: "Available for commissions and narrative projects worldwide.",
+  nav: [
+    { label: "Cinematography", href: "/cinematography" },
+    { label: "Photography", href: "/photography" },
+    { label: "AI Videography", href: "/ai-videography" },
+    { label: "Contact", href: "/contact" },
+  ],
+  socials: [
+    {
+      platform: "instagram",
+      label: "Instagram",
+      url: "https://instagram.com",
+    },
+    {
+      platform: "youtube",
+      label: "YouTube",
+      url: "https://youtube.com",
+    },
+  ],
+};
+</file>
+
+<file path="src/db/index.ts">
+import "server-only";
+
+import { neon } from "@neondatabase/serverless";
+import { drizzle, type NeonHttpDatabase } from "drizzle-orm/neon-http";
+import * as schema from "./schema";
+
+let cachedDb: NeonHttpDatabase<typeof schema> | null = null;
+
+export function getDb(): NeonHttpDatabase<typeof schema> {
+  if (cachedDb) {
+    return cachedDb;
+  }
+
+  const url = process.env.DATABASE_URL;
+  if (!url) {
+    throw new Error("DATABASE_URL environment variable is not configured.");
+  }
+
+  const sql = neon(url);
+  cachedDb = drizzle(sql, { schema });
+  return cachedDb;
+}
+
+export const db: NeonHttpDatabase<typeof schema> = new Proxy(
+  {} as NeonHttpDatabase<typeof schema>,
+  {
+    get(_target, prop, receiver) {
+      const instance = getDb();
+      const value = Reflect.get(instance, prop, receiver);
+      return typeof value === "function" ? value.bind(instance) : value;
+    },
+  }
+);
+</file>
+
+<file path="src/db/queries.ts">
+import "server-only";
+
+import { and, asc, eq } from "drizzle-orm";
+import { db } from "@/db";
+import {
+  photographs,
+  videos,
+  videoSnapshots,
+  type PhotographRow,
+  type VideoRow,
+  type VideoSnapshotRow,
+} from "@/db/schema";
+import type { CloudinaryAsset } from "@/types/media";
+import type { Discipline, Project } from "@/types/project";
+
+export type VideoDbCategory = "cinematography" | "ai_videography";
+
+function mapSnapshotToAsset(row: VideoSnapshotRow, fallbackAlt: string): CloudinaryAsset {
+  return {
+    publicId: row.cloudinaryPublicId || row.imageUrl,
+    alt: row.altText || fallbackAlt,
+    width: 1920,
+    height: 1080,
+  };
+}
+
+function mapVideoRowToProject(
+  row: VideoRow,
+  snapshots: VideoSnapshotRow[] = []
+): Project {
+  const discipline: Discipline =
+    row.category === "ai_videography" ? "ai-videography" : "cinematography";
+
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    discipline,
+    year: row.year ?? undefined,
+    summary: row.description ?? undefined,
+    featured: true,
+    order: row.sortOrder,
+    coverImage: row.coverImageUrl
+      ? {
+          publicId: row.coverImageUrl,
+          alt: row.title,
+          width: 1920,
+          height: 1080,
+        }
+      : undefined,
+    video: {
+      videoId: row.youtubeVideoId,
+      title: row.title,
+      aspectRatio: "16/9",
+    },
+    snapshots: snapshots.map((s) => mapSnapshotToAsset(s, row.title)),
+    hasDetailPage: true,
+  };
+}
+
+export async function getPublishedVideosByCategory(
+  category: VideoDbCategory
+): Promise<Project[]> {
+  const rows = await db
+    .select()
+    .from(videos)
+    .where(and(eq(videos.category, category), eq(videos.isPublished, true)))
+    .orderBy(asc(videos.sortOrder), asc(videos.createdAt));
+
+  return rows.map((row) => mapVideoRowToProject(row));
+}
+
+export async function getPublishedVideoBySlug(
+  category: VideoDbCategory,
+  slug: string
+): Promise<Project | undefined> {
+  const [row] = await db
+    .select()
+    .from(videos)
+    .where(
+      and(
+        eq(videos.category, category),
+        eq(videos.slug, slug),
+        eq(videos.isPublished, true)
+      )
+    )
+    .limit(1);
+
+  if (!row) return undefined;
+
+  const snapshotRows = await db
+    .select()
+    .from(videoSnapshots)
+    .where(eq(videoSnapshots.videoId, row.id))
+    .orderBy(asc(videoSnapshots.sortOrder), asc(videoSnapshots.createdAt));
+
+  return mapVideoRowToProject(row, snapshotRows);
+}
+
+export async function getPublishedVideoSlugs(
+  category: VideoDbCategory
+): Promise<string[]> {
+  const rows = await db
+    .select({ slug: videos.slug })
+    .from(videos)
+    .where(and(eq(videos.category, category), eq(videos.isPublished, true)))
+    .orderBy(asc(videos.sortOrder));
+
+  return rows.map((r) => r.slug);
+}
+
+export async function getPublishedPhotographs(): Promise<PhotographRow[]> {
+  return db
+    .select()
+    .from(photographs)
+    .where(eq(photographs.isPublished, true))
+    .orderBy(asc(photographs.sortOrder), asc(photographs.createdAt));
+}
+</file>
+
+<file path="src/db/schema.ts">
+import { relations } from "drizzle-orm";
+import {
+  boolean,
+  index,
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
+
+export const videoCategoryEnum = pgEnum("video_category", [
+  "cinematography",
+  "ai_videography",
+]);
+
+export const videos = pgTable(
+  "videos",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    title: text("title").notNull(),
+    slug: text("slug").notNull().unique(),
+    description: text("description"),
+    category: videoCategoryEnum("category").notNull(),
+    youtubeVideoId: text("youtube_video_id").notNull(),
+    coverImageUrl: text("cover_image_url"),
+    year: integer("year"),
+    isPublished: boolean("is_published").notNull().default(false),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    index("videos_category_published_order_idx").on(
+      table.category,
+      table.isPublished,
+      table.sortOrder
+    ),
+  ]
+);
+
+export const videoSnapshots = pgTable(
+  "video_snapshots",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    videoId: uuid("video_id")
+      .notNull()
+      .references(() => videos.id, { onDelete: "cascade" }),
+    imageUrl: text("image_url").notNull(),
+    cloudinaryPublicId: text("cloudinary_public_id"),
+    altText: text("alt_text"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("video_snapshots_video_order_idx").on(table.videoId, table.sortOrder),
+  ]
+);
+
+export const photographs = pgTable(
+  "photographs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    title: text("title").notNull(),
+    description: text("description"),
+    imageUrl: text("image_url").notNull(),
+    cloudinaryPublicId: text("cloudinary_public_id"),
+    altText: text("alt_text"),
+    width: integer("width"),
+    height: integer("height"),
+    isPublished: boolean("is_published").notNull().default(false),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    index("photographs_published_order_idx").on(
+      table.isPublished,
+      table.sortOrder
+    ),
+  ]
+);
+
+/**
+ * Authorised administrators referencing Neon Auth's managed `neon_auth.user.id` (uuid).
+ * No passwords or duplicate user profiles are stored here.
+ */
+export const adminUsers = pgTable("admin_users", {
+  authUserId: uuid("auth_user_id").primaryKey(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export const videosRelations = relations(videos, ({ many }) => ({
+  snapshots: many(videoSnapshots),
+}));
+
+export const videoSnapshotsRelations = relations(videoSnapshots, ({ one }) => ({
+  video: one(videos, {
+    fields: [videoSnapshots.videoId],
+    references: [videos.id],
+  }),
+}));
+
+export type VideoRow = typeof videos.$inferSelect;
+export type NewVideoRow = typeof videos.$inferInsert;
+export type VideoSnapshotRow = typeof videoSnapshots.$inferSelect;
+export type PhotographRow = typeof photographs.$inferSelect;
+export type AdminUserRow = typeof adminUsers.$inferSelect;
+</file>
+
+<file path="src/db/seed.ts">
+import { neon } from "@neondatabase/serverless";
+import dotenv from "dotenv";
+import { drizzle } from "drizzle-orm/neon-http";
+
+dotenv.config({ path: ".env.local" });
+dotenv.config();
+
+import * as schema from "./schema";
+import { videos, type NewVideoRow } from "./schema";
+
+const databaseUrl = process.env.DATABASE_URL;
+if (!databaseUrl) {
+  throw new Error("DATABASE_URL environment variable is not configured.");
+}
+
+const db = drizzle(neon(databaseUrl), { schema });
+
+const INITIAL_VIDEOS: NewVideoRow[] = [
+  // Cinematography
+  {
+    title: "FolkRoom Edit",
+    slug: "folkroom-edit",
+    category: "cinematography",
+    youtubeVideoId: "uJInJ1CUIsE",
+    isPublished: true,
+    sortOrder: 1,
+  },
+  {
+    title: "SHOWREEL | MUJTABA AZIZ NAZA",
+    slug: "mujtaba-aziz-naza-showreel",
+    category: "cinematography",
+    youtubeVideoId: "wd47CJtBPdc",
+    isPublished: true,
+    sortOrder: 2,
+  },
+  {
+    title: "Hazrat Nizamuddin | Documentary",
+    slug: "hazrat-nizamuddin-documentary",
+    category: "cinematography",
+    youtubeVideoId: "yo1G8COTpHg",
+    isPublished: true,
+    sortOrder: 3,
+  },
+  {
+    title: "Life of a Sculptor | Documentary",
+    slug: "life-of-a-sculptor-documentary",
+    category: "cinematography",
+    youtubeVideoId: "JP8EgCInFpQ",
+    isPublished: true,
+    sortOrder: 4,
+  },
+  // AI Videography
+  {
+    title: "Sanatan Premier League",
+    slug: "sanatan-premier-league",
+    category: "ai_videography",
+    youtubeVideoId: "wW2--0siO_c",
+    isPublished: true,
+    sortOrder: 1,
+  },
+  {
+    title: "5 Guarantees of Karnataka Government",
+    slug: "5-guarantees-of-karnataka-government",
+    category: "ai_videography",
+    youtubeVideoId: "1oOuhRTIYY8",
+    isPublished: true,
+    sortOrder: 2,
+  },
+];
+
+async function seed() {
+  console.log("Seeding initial portfolio videos (idempotent)...");
+
+  // onConflictDoNothing ensures subsequent administrator edits in PostgreSQL
+  // are never overwritten on re-runs.
+  const inserted = await db
+    .insert(videos)
+    .values(INITIAL_VIDEOS)
+    .onConflictDoNothing({ target: videos.slug })
+    .returning({ slug: videos.slug });
+
+  console.log(
+    `Seed complete. Inserted ${inserted.length} new video(s); existing records preserved.`
+  );
+}
+
+seed()
+  .then(() => process.exit(0))
+  .catch((error) => {
+    console.error("Seed failed:", error);
+    process.exit(1);
+  });
+</file>
+
+<file path="src/lib/auth/admin.ts">
+import "server-only";
+
+import { eq, sql } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { db } from "@/db";
+import { adminUsers } from "@/db/schema";
+import { auth } from "@/lib/auth/server";
+
+export interface AuthenticatedAdmin {
+  authUserId: string;
+  email: string;
+  name: string | null;
+}
+
+/**
+ * Checks whether the current request has a valid Neon Auth session
+ * AND whether that user is explicitly listed in `admin_users`.
+ */
+export async function getAdminSession(): Promise<{
+  status: "unauthenticated" | "forbidden" | "authorized";
+  admin: AuthenticatedAdmin | null;
+}> {
+  const { data: session } = await auth.getSession();
+
+  if (!session?.user?.id) {
+    return { status: "unauthenticated", admin: null };
+  }
+
+  const [adminRow] = await db
+    .select({ authUserId: adminUsers.authUserId })
+    .from(adminUsers)
+    .where(eq(adminUsers.authUserId, session.user.id))
+    .limit(1);
+
+  if (!adminRow) {
+    return { status: "forbidden", admin: null };
+  }
+
+  return {
+    status: "authorized",
+    admin: {
+      authUserId: adminRow.authUserId,
+      email: session.user.email,
+      name: session.user.name ?? null,
+    },
+  };
+}
+
+/**
+ * Server Component / page guard: redirects unauthenticated users to /admin/login
+ * and authenticated non-administrators to /admin/login?error=unauthorized.
+ */
+export async function requireAdmin(): Promise<AuthenticatedAdmin> {
+  const result = await getAdminSession();
+
+  if (result.status === "unauthenticated") {
+    redirect("/admin/login");
+  }
+
+  if (result.status === "forbidden" || !result.admin) {
+    redirect("/admin/login?error=unauthorized");
+  }
+
+  return result.admin;
+}
+
+/**
+ * Checks whether an email address belongs to an existing Neon Auth user
+ * that is also explicitly listed in `public.admin_users`.
+ */
+export async function isAuthorizedAdminEmail(email: string): Promise<boolean> {
+  const result = await db.execute(sql`
+    SELECT 1
+    FROM neon_auth."user" u
+    INNER JOIN public.admin_users a ON a.auth_user_id = u.id
+    WHERE lower(u.email) = lower(${email})
+    LIMIT 1
+  `);
+
+  return result.rows.length > 0;
+}
+
+/**
+ * Server Action & Route Handler guard: throws explicit 401/403 errors
+ * so administrative mutations never rely solely on middleware or layouts.
+ */
+export async function assertAdmin(): Promise<AuthenticatedAdmin> {
+  const result = await getAdminSession();
+
+  if (result.status === "unauthenticated") {
+    throw new Error("UNAUTHORIZED");
+  }
+
+  if (result.status === "forbidden" || !result.admin) {
+    throw new Error("FORBIDDEN");
+  }
+
+  return result.admin;
+}
+</file>
+
+<file path="src/lib/auth/client.ts">
+"use client";
+
+import { createAuthClient } from "@neondatabase/auth/next";
+
+export const authClient = createAuthClient();
+</file>
+
+<file path="src/lib/auth/server.ts">
+import "server-only";
+
+import { createNeonAuth } from "@neondatabase/auth/next/server";
+
+function getRequiredEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} environment variable is not configured.`);
+  }
+  return value;
+}
+
+export const auth = createNeonAuth({
+  baseUrl: getRequiredEnv("NEON_AUTH_BASE_URL"),
+  cookies: {
+    secret: getRequiredEnv("NEON_AUTH_COOKIE_SECRET"),
+    sessionDataTtl: 300,
+  },
+});
+</file>
+
+<file path="src/lib/validation/auth.ts">
+import { z } from "zod";
+
+export const forgotPasswordSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email address.")
+    .max(160),
+});
+
+export const resetPasswordSchema = z
+  .object({
+    token: z.string().trim().min(1, "Reset token is missing or invalid."),
+    newPassword: z
+      .string()
+      .min(8, "Password must be at least 8 characters.")
+      .max(128, "Password must be 128 characters or fewer.")
+      .regex(/[a-z]/, "Include at least one lowercase letter.")
+      .regex(/[A-Z]/, "Include at least one uppercase letter.")
+      .regex(/[0-9!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/, "Include at least one number or symbol."),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+</file>
+
+<file path="src/lib/cloudinary.ts">
+import type { ImageLoaderProps } from "next/image";
+import type { CloudinaryAsset } from "@/types/media";
+
+const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME?.trim() ?? "";
+
+export function isCloudinaryConfigured(): boolean {
+  return CLOUD_NAME.length > 0;
+}
+
+export interface CloudinaryTransformOptions {
+  width?: number;
+  height?: number;
+  crop?: "limit" | "fill";
+  gravity?: CloudinaryAsset["gravity"];
+  quality?: string;
+  blur?: number;
+}
+
+export function buildCloudinaryUrl(
+  publicId: string,
+  options: CloudinaryTransformOptions = {}
+): string {
+  if (!CLOUD_NAME) {
+    return "";
+  }
+
+  const transforms: string[] = [
+    "f_auto",
+    `q_${options.quality ?? "auto"}`,
+    `c_${options.crop ?? "limit"}`,
+  ];
+
+  if (options.width) {
+    transforms.push(`w_${options.width}`);
+  }
+  if (options.height) {
+    transforms.push(`h_${options.height}`);
+  }
+  if (options.crop === "fill" && options.gravity) {
+    transforms.push(`g_${options.gravity}`);
+  }
+  if (options.blur) {
+    transforms.push(`e_blur:${options.blur}`);
+  }
+
+  const cleanId = publicId.replace(/^\/+/, "");
+  return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${transforms.join(",")}/${cleanId}`;
+}
+
+export function cloudinaryLoader({ src, width, quality }: ImageLoaderProps): string {
+  if (src.startsWith("http://") || src.startsWith("https://") || src.startsWith("/")) {
+    return src;
+  }
+
+  return buildCloudinaryUrl(src, {
+    width,
+    quality: quality ? String(quality) : "auto",
+    crop: "limit",
+  });
+}
+
+export function getCloudinaryBlurUrl(publicId: string): string {
+  return buildCloudinaryUrl(publicId, {
+    width: 24,
+    quality: "10",
+    blur: 800,
+  });
+}
+
+export function getCloudinaryOgImageUrl(publicId: string): string | undefined {
+  if (!CLOUD_NAME) return undefined;
+  return buildCloudinaryUrl(publicId, {
+    width: 1200,
+    height: 630,
+    crop: "fill",
+    gravity: "auto",
+  });
+}
+</file>
+
+<file path="src/lib/metadata.ts">
+import type { Metadata } from "next";
+import { siteConfig } from "@/content/site";
+import { getCloudinaryOgImageUrl } from "@/lib/cloudinary";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+interface PageMetadataInput {
+  title?: string;
+  description?: string;
+  path?: string;
+  ogPublicId?: string;
+}
+
+export function createPageMetadata({
+  title,
+  description = siteConfig.description,
+  path = "/",
+  ogPublicId,
+}: PageMetadataInput = {}): Metadata {
+  const fullTitle = title
+    ? `${title} — ${siteConfig.brandName}`
+    : `${siteConfig.brandName} — ${siteConfig.tagline}`;
+
+  const ogImage = ogPublicId ? getCloudinaryOgImageUrl(ogPublicId) : undefined;
+  const canonicalUrl = new URL(path, SITE_URL).toString();
+
+  return {
+    title: fullTitle,
+    description,
+    metadataBase: new URL(SITE_URL),
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: canonicalUrl,
+      siteName: siteConfig.brandName,
+      type: "website",
+      ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),
+    },
+    twitter: {
+      card: ogImage ? "summary_large_image" : "summary",
+      title: fullTitle,
+      description,
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
+  };
+}
+</file>
+
+<file path="src/lib/project-routes.ts">
+import type { Project } from "@/types/project";
+
+export function getProjectHref(project: Project): string {
+  if (!project.hasDetailPage) {
+    return `/${project.discipline}`;
+  }
+  return `/${project.discipline}/${project.slug}`;
+}
+</file>
+
+<file path="src/lib/rate-limit.ts">
+interface RateLimitEntry {
+  count: number;
+  resetAt: number;
+}
+
+const store = new Map<string, RateLimitEntry>();
+
+export function checkRateLimit(
+  key: string,
+  limit = 5,
+  windowMs = 60_000
+): { allowed: boolean; remaining: number; resetAt: number } {
+  const now = Date.now();
+  const existing = store.get(key);
+
+  if (!existing || now > existing.resetAt) {
+    const resetAt = now + windowMs;
+    store.set(key, { count: 1, resetAt });
+    return { allowed: true, remaining: limit - 1, resetAt };
+  }
+
+  if (existing.count >= limit) {
+    return { allowed: false, remaining: 0, resetAt: existing.resetAt };
+  }
+
+  existing.count += 1;
+  return {
+    allowed: true,
+    remaining: limit - existing.count,
+    resetAt: existing.resetAt,
+  };
+}
+</file>
+
+<file path="src/lib/validation.ts">
+export interface ContactPayload {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  /** Honeypot field: must remain empty */
+  website?: string;
+}
+
+export interface ValidationResult {
+  valid: boolean;
+  errors: Partial<Record<keyof ContactPayload, string>>;
+  sanitized?: Omit<ContactPayload, "website">;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function validateContactPayload(input: unknown): ValidationResult {
+  if (!input || typeof input !== "object") {
+    return { valid: false, errors: { message: "Invalid request payload." } };
+  }
+
+  const raw = input as Record<string, unknown>;
+  const name = typeof raw.name === "string" ? raw.name.trim() : "";
+  const email = typeof raw.email === "string" ? raw.email.trim() : "";
+  const subject = typeof raw.subject === "string" ? raw.subject.trim() : "";
+  const message = typeof raw.message === "string" ? raw.message.trim() : "";
+  const website = typeof raw.website === "string" ? raw.website.trim() : "";
+
+  if (website.length > 0) {
+    // Honeypot triggered — treat as invalid silently in route handler
+    return { valid: false, errors: { website: "Spam detected." } };
+  }
+
+  const errors: Partial<Record<keyof ContactPayload, string>> = {};
+
+  if (name.length < 2 || name.length > 100) {
+    errors.name = "Please enter your name (2–100 characters).";
+  }
+  if (!EMAIL_REGEX.test(email) || email.length > 160) {
+    errors.email = "Please enter a valid email address.";
+  }
+  if (subject.length < 2 || subject.length > 150) {
+    errors.subject = "Please enter a subject (2–150 characters).";
+  }
+  if (message.length < 10 || message.length > 4000) {
+    errors.message = "Please enter a message (10–4000 characters).";
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { valid: false, errors };
+  }
+
+  return {
+    valid: true,
+    errors: {},
+    sanitized: { name, email, subject, message },
+  };
+}
+</file>
+
+<file path="src/lib/youtube.ts">
+const YOUTUBE_ID_REGEX = /^[a-zA-Z0-9_-]{11}$/;
+
+export function isValidYouTubeId(videoId: string): boolean {
+  return YOUTUBE_ID_REGEX.test(videoId);
+}
+
+/**
+ * Extracts an 11-character YouTube video ID from either a raw ID
+ * or a standard/short/embed YouTube URL.
+ */
+export function extractYouTubeVideoId(idOrUrl: string): string {
+  const trimmed = idOrUrl.trim();
+  if (YOUTUBE_ID_REGEX.test(trimmed)) {
+    return trimmed;
+  }
+
+  try {
+    const url = new URL(trimmed);
+    const vParam = url.searchParams.get("v");
+    if (vParam && YOUTUBE_ID_REGEX.test(vParam)) {
+      return vParam;
+    }
+
+    const segments = url.pathname.split("/").filter(Boolean);
+    const candidate = segments[segments.length - 1];
+    if (candidate && YOUTUBE_ID_REGEX.test(candidate)) {
+      return candidate;
+    }
+  } catch {
+    // Fall through to error
+  }
+
+  throw new Error(`Invalid YouTube video ID or URL: "${idOrUrl}"`);
+}
+
+export function buildYouTubeEmbedUrl(
+  idOrUrl: string,
+  options: { autoplay?: boolean } = {}
+): string {
+  const videoId = extractYouTubeVideoId(idOrUrl);
+
+  const params = new URLSearchParams({
+    rel: "0",
+    modestbranding: "1",
+    playsinline: "1",
+  });
+
+  if (options.autoplay) {
+    params.set("autoplay", "1");
+  }
+
+  return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+}
+
+export function getYouTubePosterUrl(
+  idOrUrl: string,
+  quality: "maxresdefault" | "hqdefault" = "maxresdefault"
+): string {
+  const videoId = extractYouTubeVideoId(idOrUrl);
+  return `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`;
+}
+</file>
+
+<file path="src/types/media.ts">
+export type AspectRatio = "16/9" | "3/2" | "4/3" | "4/5" | "1/1" | "2.39/1";
+
+export interface CloudinaryAsset {
+  /** Cloudinary public ID, e.g. "sarthak/photography/ladakh/frame-01" */
+  publicId: string;
+  /** Descriptive alt text for screen readers and SEO */
+  alt: string;
+  /** Intrinsic pixel width (required to prevent CLS) */
+  width: number;
+  /** Intrinsic pixel height (required to prevent CLS) */
+  height: number;
+  /** Optional caption shown in lightbox or project detail */
+  caption?: string;
+  /** Optional focal point for cropped thumbnails (maps to Cloudinary g_*) */
+  gravity?: "auto" | "center" | "face" | "faces";
+}
+
+export interface YouTubeVideo {
+  /** 11-character YouTube video ID or full unlisted YouTube URL */
+  videoId: string;
+  /** Accessible title for iframe */
+  title: string;
+  /** Display duration, e.g. "03:42" */
+  duration?: string;
+  /** Frame aspect ratio, defaults to "16/9" */
+  aspectRatio?: Extract<AspectRatio, "16/9" | "2.39/1" | "4/3">;
+  /** Optional custom high-res still on Cloudinary */
+  posterOverride?: CloudinaryAsset;
+}
+</file>
+
+<file path="src/types/project.ts">
+import type { CloudinaryAsset, YouTubeVideo } from "./media";
+
+export type Discipline = "photography" | "cinematography" | "ai-videography";
+
+export type ProjectCategory =
+  | "editorial"
+  | "documentary"
+  | "portrait"
+  | "architecture"
+  | "commercial"
+  | "narrative"
+  | "music-video"
+  | "showreel"
+  | "experimental";
+
+export interface ProjectCredit {
+  role: string;
+  name: string;
+  url?: string;
+}
+
+export interface Project {
+  /** Unique identifier */
+  id: string;
+  /** URL-safe unique identifier, e.g. "folkroom-edit" */
+  slug: string;
+  title: string;
+  discipline: Discipline;
+  /** Optional category tag */
+  category?: ProjectCategory;
+  /** Optional release year */
+  year?: number;
+  location?: string;
+  client?: string;
+  /** Appears in featured ordering */
+  featured: boolean;
+  /** Explicit sort order (lower = earlier) */
+  order: number;
+  /** Optional editorial logline / project description */
+  summary?: string;
+  /** Optional custom Cloudinary cover image (overrides YouTube thumbnail when configured) */
+  coverImage?: CloudinaryAsset;
+  /** Photo series frames (primarily for photography projects) */
+  gallery?: CloudinaryAsset[];
+  /** High-resolution cinematic stills displayed below video on video project pages */
+  snapshots?: CloudinaryAsset[];
+  /** Unlisted YouTube film (for cinematography and AI videography projects) */
+  video?: YouTubeVideo;
+  credits?: ProjectCredit[];
+  /** Whether this item has a dedicated detail page */
+  hasDetailPage: boolean;
+}
+</file>
+
+<file path="src/types/site.ts">
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  platform: "instagram" | "youtube" | "vimeo" | "linkedin" | "imdb";
+  label: string;
+  url: string;
+}
+
+export interface SiteConfig {
+  brandName: string;
+  tagline: string;
+  description: string;
+  email: string;
+  location: string;
+  availabilityNote?: string;
+  nav: NavItem[];
+  socials: SocialLink[];
+}
+</file>
+
+<file path="src/proxy.ts">
+import { auth } from "@/lib/auth/server";
+
+export const proxy = auth.middleware({
+  loginUrl: "/admin/login",
+});
+
+export const config = {
+  matcher: [
+    "/admin",
+    "/admin/((?!login|forgot-password|reset-password|setup-password).*)",
+  ],
+};
+</file>
+
+<file path="ARCHITECTURE.md">
+# Architecture Specification — Sarthak Rajkunwar Bharija Portfolio
+
+> **Status:** Active Foundation (v2 Database & Owner Dashboard Plan in [DASHBOARD_ARCHITECTURE.md](./DASHBOARD_ARCHITECTURE.md))  
+> **Brand:** Sarthak Rajkunwar Bharija  
+> **Purpose:** Minimalist, cinematic, media-first photography, cinematography, and AI videography portfolio  
+> **Design Tokens:** Background `#faf8f3` · Primary Accent `#993329`  
+> **Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · Cloudinary · YouTube Unlisted Embeds · Neon PostgreSQL + Drizzle ORM + Neon Auth (Planned v2)
+
+---
+
+## 1. Workspace Inspection & Baseline Assumptions
+
+### 1.1 Current Workspace State
+Inspection of `d:\_Work-2024\LMS-Traverse\Website\Sarthak_Personal\NewDesign` confirms a **greenfield workspace** (no existing `package.json`, `tsconfig.json`, `git` repository, or source files). All architectural recommendations below establish a clean, production-grade foundation from scratch.
+
+### 1.2 Documented Assumptions
+1. **Single-creator portfolio:** Content is curated by/for one creator (Sarthak Rajkunwar Bharija), with no multi-user authentication or public user-generated content.
+2. **Version-controlled content for v1:** Photography series, cinematography reels/films, and project metadata change periodically rather than hourly. Storing structured metadata in typed TypeScript modules (`src/content/`) provides compile-time validation, zero database/CMS hosting cost, and instant static rendering—while remaining decoupled enough to swap to a headless CMS later.
+3. **Media hosting split:**
+   - **Photographs & custom video poster stills** are hosted on **Cloudinary** and referenced solely by `publicId` + intrinsic dimensions.
+   - **Videos** are hosted as **Unlisted YouTube videos** and referenced solely by `videoId`.
+4. **Static-first rendering:** Pages render statically at build time (or via ISR if a CMS is added later), except for the `/api/contact` Route Handler.
+5. **Minimalist dependency posture:** Avoid heavy UI kits, state libraries, and third-party media wrappers where native Next.js, TypeScript, and browser primitives suffice.
+
+---
+
+## 2. Technology Stack & Dependency Philosophy
+
+| Layer | Choice | Rationale |
+| :--- | :--- | :--- |
+| **Framework** | Next.js (App Router) | React Server Components (RSC) by default, file-system routing, built-in `Metadata` API, `next/image`, `next/font`, and Route Handlers. |
+| **Language** | TypeScript (`strict: true`) | End-to-end type safety across content schemas, Cloudinary/YouTube helpers, and UI props. |
+| **Styling** | Tailwind CSS (v4) | CSS-first `@theme` tokens for `#faf8f3` and `#993329`, zero-runtime CSS, consistent responsive spacing. |
+| **Photography CDN** | Cloudinary + Custom `next/image` Loader | Automatic format negotiation (`f_auto`), quality (`q_auto`), responsive `srcset`, and DPR scaling without adding third-party SDK bloat. |
+| **Video Playback** | YouTube Unlisted (`youtube-nocookie.com`) + Facade | Privacy-enhanced embeds loaded on demand (click-to-play) so YouTube's player JS never blocks initial page load. |
+| **Contact Backend** | Next.js Route Handler (`/api/contact`) | Server-side validation, honeypot/rate-limiting, and transactional email delivery (e.g., Resend) with secrets kept strictly server-side. |
+
+### What We Intentionally Exclude
+- **No external state managers** (Redux, Zustand): URL search params (`?category=...`) and local `useState` for the lightbox/nav drawer are sufficient.
+- **No component libraries** (MUI, Chakra, Radix bloat): A small set of accessible, bespoke components keeps the bundle tiny and the visual language strictly editorial.
+- **No play-button overlays on thumbnails:** All portfolio thumbnails render as clean, uninterrupted frames linking to their dedicated project page (`/[discipline]/[slug]`), where `YouTubePlayer` renders a responsive 16:9 `youtube-nocookie.com` embed.
+
+---
+
+## 3. Recommended Directory Structure
+
+```text
+NewDesign/
+├── public/
+│   ├── favicon.ico
+│   └── icon.svg
+├── src/
+│   ├── app/
+│   │   ├── globals.css                 # Tailwind v4 @theme tokens, typography, reduced-motion rules
+│   │   ├── layout.tsx                  # RootLayout: fonts, SiteHeader, SiteFooter, SkipLink
+│   │   ├── page.tsx                    # Redirects / -> /cinematography
+│   │   ├── loading.tsx                 # Root streaming fallback
+│   │   ├── error.tsx                   # Root error boundary ("use client")
+│   │   ├── not-found.tsx               # Branded 404 page
+│   │   ├── sitemap.ts                  # Dynamic XML sitemap from content registry
+│   │   ├── robots.ts                   # Crawler directives
+│   │   ├── cinematography/
+│   │   │   ├── page.tsx                # Cinematography showcase (/cinematography)
+│   │   │   └── [slug]/
+│   │   │       ├── page.tsx            # Sync shell + Suspense -> ProjectDetailContent
+│   │   │       └── not-found.tsx       # Film-specific 404
+│   │   ├── photography/
+│   │   │   ├── page.tsx                # Photography archive (/photography)
+│   │   │   └── [slug]/
+│   │   │       ├── page.tsx            # Sync shell + Suspense -> ProjectDetailContent
+│   │   │       └── not-found.tsx       # Series-specific 404
+│   │   ├── ai-videography/
+│   │   │   ├── page.tsx                # AI Videography showcase (/ai-videography)
+│   │   │   └── [slug]/
+│   │   │       ├── page.tsx            # Sync shell + Suspense -> ProjectDetailContent
+│   │   │       └── not-found.tsx       # AI project 404
+│   │   ├── contact/
+│   │   │   └── page.tsx                # Contact & inquiry page (/contact)
+│   │   └── api/
+│   │       └── contact/
+│   │           └── route.ts            # POST handler for inquiry submissions
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── SiteHeader.tsx          # Minimal top bar + brand mark + primary nav
+│   │   │   ├── MobileNav.tsx           # Client drawer for small viewports ("use client")
+│   │   │   ├── SiteFooter.tsx          # Copyright, social links, availability note
+│   │   │   ├── PageShell.tsx           # Consistent max-width, padding, and vertical rhythm
+│   │   │   └── SkipLink.tsx            # Keyboard skip-to-main-content link
+│   │   ├── media/
+│   │   │   ├── CloudinaryImage.tsx     # Wrapper around next/image using cloudinaryLoader
+│   │   │   ├── YouTubePlayer.tsx       # Responsive 16:9 nocookie iframe player
+│   │   │   ├── LightboxModal.tsx       # Accessible native <dialog> photo viewer ("use client")
+│   │   │   └── MediaGrid.tsx           # Responsive editorial grid preserving aspect ratios
+│   │   ├── work/
+│   │   │   ├── ProjectCard.tsx         # Clean frame with upper-left year/title hover overlay
+│   │   │   ├── ProjectDetailContent.tsx # Async Server Component resolving params inside Suspense
+│   │   │   ├── ProjectDetailSkeleton.tsx # Loading fallback for dynamic [slug] routes
+│   │   │   ├── CategoryFilter.tsx      # URL-synced category filter ("use client")
+│   │   │   ├── FilteredProjectsView.tsx # Discipline-aware list/grid view ("use client")
+│   │   │   ├── CreditsList.tsx         # Role/collaborator metadata list
+│   │   │   └── ProjectNav.tsx          # Previous / Next project navigation
+│   │   └── contact/
+│   │       └── ContactForm.tsx         # Accessible inquiry form ("use client")
+│   ├── content/
+│   │   ├── site.ts                     # Brand metadata, 4-tab nav, social links, bio
+│   │   ├── cinematography.ts           # Cinematography films & showreel
+│   │   ├── photography.ts              # Photography series & standalone stills
+│   │   ├── ai-videography.ts           # AI Videography collection
+│   │   └── index.ts                    # Unified selectors & route helpers
+│   ├── lib/
+│   │   ├── cloudinary.ts               # Custom next/image loader + LQIP blur URL builder
+│   │   ├── youtube.ts                  # Embed URL builder, thumbnail fallback, ID validation
+│   │   ├── metadata.ts                 # Shared generateMetadata & JSON-LD helpers
+│   │   ├── validation.ts               # Contact payload validation & sanitization
+│   │   └── rate-limit.ts               # Lightweight in-memory/IP rate limiter for /api/contact
+│   └── types/
+│       ├── media.ts                    # CloudinaryAsset, YouTubeVideo, AspectRatio
+│       ├── project.ts                  # Project, Discipline, ProjectCredit
+│       └── site.ts                     # SiteConfig, NavItem, SocialLink
+├── .env.example                        # Safe template of required env vars
+├── .env.local                          # Local secrets (gitignored)
+├── next.config.ts                      # Image loader config, security headers, CSP
+├── tsconfig.json                       # Strict TypeScript config with @/* path alias
+└── package.json
+```
+
+---
+
+## 4. Design System & Token Architecture
+
+The visual system enforces a **media-first, minimalist, editorial** aesthetic where UI chrome recedes behind the photography and film frames.
+
+- **Canvas Background:** `#faf8f3` (warm archival paper)
+- **Primary Accent:** `#993329` (deep vermilion/terracotta — used sparingly for active states, primary CTAs, play button accent, and subtle hairline highlights)
+- **Derived Neutral Tokens (for WCAG AA/AAA contrast):**
+  - `--color-ink`: `#1a1917` (primary body & headings on `#faf8f3`, ~16:1 contrast)
+  - `--color-ink-muted`: `#5c5852` (metadata, captions, credits, ~6.4:1 contrast)
+  - `--color-surface-subtle`: `#f1ede4` (image loading placeholders, subtle dividers)
+  - `--color-border`: `#e3ddd0` (hairline rules)
+- **Contrast Note:** `#993329` on `#faf8f3` achieves ~5.7:1 contrast, passing **WCAG AA** for normal text and **WCAG AAA** for large text/UI controls.
+- **Typography:** Loaded via `next/font/google` (e.g., an editorial serif for display titles paired with a clean grotesque sans-serif for metadata/UI) to guarantee zero Flash of Unstyled Text (FOUT) and zero CLS.
+
+---
+
+## 5. Component Hierarchy & Server/Client Boundaries
+
+### 5.1 Component Hierarchy
+
+```text
+RootLayout (Server)
+├── SkipLink (Server)
+├── SiteHeader (Server)
+│   └── MobileNav (Client: drawer open/close state)
+├── <main id="main-content">
+│   ├── HomePage / (Server)
+│   │   ├── EditorialHero (Server: intro + featured reel/still)
+│   │   └── SelectedWorkGrid (Server)
+│   │       └── ProjectCard[] (Server: CloudinaryImage + link to /work/[slug])
+│   ├── PhotographyPage /photography (Server)
+│   │   ├── CategoryFilter (Client: URL searchParam / active tab)
+│   │   └── PhotoSeriesGrid (Server -> Client Lightbox trigger)
+│   │       ├── ProjectCard[] / CloudinaryImage[]
+│   │       └── LightboxModal (Client: keyboard nav, focus trap, zoom)
+│   ├── CinematographyPage /cinematography (Server)
+│   │   ├── FeaturedReel (Server) -> YouTubeFacade (Client)
+│   │   └── FilmGrid (Server)
+│   │       └── FilmCard[] -> YouTubeFacade (Client) or Link to /work/[slug]
+│   ├── ProjectDetailPage /work/[slug] (Server)
+│   │   ├── ProjectHero (Server: CloudinaryImage or YouTubeFacade)
+│   │   ├── ProjectMeta & CreditsList (Server)
+│   │   ├── MediaGrid + LightboxModal (Client island for gallery interaction)
+│   │   └── ProjectNav (Server: Prev/Next links)
+│   └── ContactPage /contact (Server)
+│       ├── DirectDetails (Server: email, location, socials)
+│       └── ContactForm (Client: validation, submit state, aria-live feedback)
+└── SiteFooter (Server)
+```
+
+### 5.2 Server vs. Client Boundary Rules
+
+| Component | Boundary | Justification |
+| :--- | :--- | :--- |
+| All `page.tsx` & `layout.tsx` | **Server** | Direct access to content registry, `generateMetadata`, zero client JS overhead. |
+| `CloudinaryImage`, `ProjectCard`, `CreditsList`, `SiteFooter` | **Server** | Pure presentational markup; renders HTML on the server with zero hydration cost. |
+| `MobileNav` | **Client** | Manages menu open/close state, Escape key listener, and focus return. |
+| `CategoryFilter` | **Client** | Interactive filter pills updating URL query params (`useRouter` / `useSearchParams`). |
+| `LightboxModal` | **Client** | Full-screen dialog, `ArrowLeft`/`ArrowRight`/`Escape` keyboard navigation, focus trapping, and adjacent image prefetching. |
+| `YouTubeFacade` | **Client** | Renders static poster + `#993329` play trigger; mounts `<iframe>` only on user click. |
+| `ContactForm` | **Client** | Controlled form inputs, client-side pre-validation, pending/success/error states. |
+
+---
+
+## 6. Centralised Content Management & TypeScript Data Models
+
+All portfolio items live in `src/content/` and conform to strict interfaces in `src/types/`. Components never depend on raw Cloudinary/YouTube API responses—only these normalized models.
+
+### 6.1 Core TypeScript Interfaces (`src/types/`)
+
+```typescript
+// src/types/media.ts
+export type AspectRatio = '16/9' | '3/2' | '4/3' | '4/5' | '1/1' | '2.39/1';
+
+export interface CloudinaryAsset {
+  /** Cloudinary public ID, e.g. "sarthak/photography/ladakh/frame-01" */
+  publicId: string;
+  /** Descriptive alt text for screen readers and SEO */
+  alt: string;
+  /** Intrinsic pixel width (required to prevent CLS) */
+  width: number;
+  /** Intrinsic pixel height (required to prevent CLS) */
+  height: number;
+  /** Optional caption shown in lightbox or project detail */
+  caption?: string;
+  /** Optional focal point for cropped thumbnails (maps to Cloudinary g_*) */
+  gravity?: 'auto' | 'center' | 'face' | 'faces';
+}
+
+export interface YouTubeVideo {
+  /** 11-character YouTube video ID from an unlisted video */
+  videoId: string;
+  /** Accessible title for iframe and facade button */
+  title: string;
+  /** Display duration, e.g. "03:42" */
+  duration?: string;
+  /** Frame aspect ratio, defaults to "16/9" */
+  aspectRatio?: Extract<AspectRatio, '16/9' | '2.39/1' | '4/3'>;
+  /** Optional custom high-res still on Cloudinary instead of YouTube's default thumb */
+  posterOverride?: CloudinaryAsset;
+}
+```
+
+```typescript
+// src/types/project.ts
+import type { CloudinaryAsset, YouTubeVideo } from './media';
+
+export type Discipline = 'photography' | 'cinematography';
+
+export type ProjectCategory =
+  | 'editorial'
+  | 'documentary'
+  | 'portrait'
+  | 'architecture'
+  | 'commercial'
+  | 'narrative'
+  | 'music-video'
+  | 'showreel';
+
+export interface ProjectCredit {
+  role: string;
+  name: string;
+  url?: string;
+}
+
+export interface Project {
+  /** URL-safe unique identifier, e.g. "monsoon-diaries" */
+  slug: string;
+  title: string;
+  discipline: Discipline;
+  category: ProjectCategory;
+  year: number;
+  location?: string;
+  client?: string;
+  /** Appears on Home / Selected Work */
+  featured: boolean;
+  /** Explicit sort order (lower = earlier) */
+  order: number;
+  /** Short editorial logline / description */
+  summary: string;
+  /** Primary thumbnail / hero still */
+  coverImage: CloudinaryAsset;
+  /** Photo series frames (primarily for photography projects) */
+  gallery?: CloudinaryAsset[];
+  /** Unlisted YouTube film (primarily for cinematography projects) */
+  video?: YouTubeVideo;
+  credits?: ProjectCredit[];
+  /** Whether this item has a dedicated /work/[slug] page */
+  hasDetailPage: boolean;
+}
+```
+
+```typescript
+// src/types/site.ts
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  platform: 'instagram' | 'youtube' | 'vimeo' | 'linkedin' | 'imdb';
+  label: string;
+  url: string;
+}
+
+export interface SiteConfig {
+  brandName: string;
+  tagline: string;
+  description: string;
+  email: string;
+  location: string;
+  availabilityNote?: string;
+  nav: NavItem[];
+  socials: SocialLink[];
+}
+```
+
+### 6.2 Centralised Selectors (`src/content/index.ts`)
+- `getSelectedWork()`: Returns `featured === true` projects sorted by `order`.
+- `getProjectsByDiscipline(discipline)`: Returns all photography or cinematography items sorted by `year` desc / `order` asc.
+- `getProjectBySlug(slug)`: Returns a single `Project` where `hasDetailPage === true` (used by `/work/[slug]` and `generateStaticParams`).
+- `getAdjacentProjects(slug, discipline)`: Powers `ProjectNav` (Previous / Next).
+
+> **Database & Admin Layer (Implemented Foundation):** Video content (`cinematography` and `ai_videography`) is now served from **Neon PostgreSQL** via **Drizzle ORM** (`src/db/schema.ts`, `src/db/queries.ts`) with **Neon Auth (Managed Better Auth)** protecting `/admin` (`src/lib/auth/server.ts`, `src/lib/auth/admin.ts`, `src/proxy.ts`). See [DASHBOARD_ARCHITECTURE.md](./DASHBOARD_ARCHITECTURE.md) for the full schema, auth guard, and remaining CRUD roadmap.
+
+---
+
+## 7. Cloudinary & YouTube Integration Strategies
+
+### 7.1 Cloudinary Integration (Photography & Stills)
+1. **Store `publicId` only:** Never hardcode `https://res.cloudinary.com/...` URLs in content files.
+2. **Custom `next/image` Loader (`src/lib/cloudinary.ts`):**
+   - Builds URLs in the form:
+     `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,c_limit,w_${width}/${publicId}`
+   - Supports optional `c_fill,g_${gravity}` for uniform aspect-ratio cards.
+   - `f_auto` serves AVIF/WebP automatically based on browser `Accept` headers; `q_auto` balances visual fidelity and byte size.
+3. **Blur Placeholders (LQIP):**
+   - Helper `getCloudinaryBlurUrl(publicId)` generates a tiny (~1 KB) blurred transform:
+     `f_auto,q_10,w_24,e_blur:800`.
+4. **Delivery-only Client Exposure:**
+   - Only `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` is needed in the browser. No Cloudinary API keys or secrets are ever exposed or required at runtime.
+
+### 7.2 YouTube Unlisted Video Integration (Cinematography)
+1. **Store `videoId` only:** Content files store only the 11-character ID (validated at build/type level).
+2. **Privacy-Enhanced Embeds:** Always use `https://www.youtube-nocookie.com/embed/${videoId}` with query parameters:
+   - `autoplay=1` (triggered only after user clicks the facade)
+   - `rel=0` (limits related videos to the same channel)
+   - `playsinline=1` (smooth mobile playback)
+3. **Facade Pattern (`YouTubeFacade.tsx`):**
+   - **Initial render:** Displays a high-resolution poster image (`posterOverride` from Cloudinary preferred for colour-graded consistency; falls back to `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`) inside an `aspect-video` (or `2.39/1`) container with an accessible `<button aria-label="Play {title}">` styled in `#993329`.
+   - **On click:** Replaces the poster with the `<iframe>` (`allow="autoplay; encrypted-media; picture-in-picture; fullscreen"`).
+   - **Result:** Zero YouTube player JavaScript, zero tracking cookies, and zero network overhead until the viewer explicitly plays a film.
+
+---
+
+## 8. Image Optimisation, Lazy Loading & Video-Loading Strategy
+
+| Surface | Loading Strategy | Sizes / Sizing Strategy |
+| :--- | :--- | :--- |
+| **Home Hero / First 2 Featured Cards** | `priority` (`fetchPriority="high"`, eager) | `sizes="(max-width: 768px) 100vw, 50vw"` |
+| **Below-the-Fold Grid Cards** | Native `loading="lazy"` (default in `next/image`) | `sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"` |
+| **Project Detail Gallery (`/work/[slug]`)** | First frame eager, remaining frames `loading="lazy"` | `sizes="(max-width: 1024px) 100vw, 80vw"` |
+| **Lightbox Full-Screen View** | Loads high-res (`w_1920` / `w_2400`) on open; prefetches `index + 1` and `index - 1` | `100vw` |
+| **YouTube Unlisted Videos** | Facade pattern; iframe deferred until click | Intrinsic `aspect-video` / `aspect-[2.39/1]` container (`CLS = 0`) |
+
+---
+
+## 9. SEO, Metadata, Accessibility & Responsive Behaviour
+
+### 9.1 SEO & Structured Data
+- **Dynamic Metadata:** Every route exports `metadata` or `generateMetadata()` using `src/lib/metadata.ts`:
+  - Unique `<title>` (`{Project Title} — Sarthak Rajkunwar Bharija`), `<meta name="description">`, canonical URLs.
+  - OpenGraph & Twitter images generated via Cloudinary `c_fill,w_1200,h_630,f_auto,q_auto` transforms of `coverImage.publicId`.
+- **Crawlability:** `src/app/sitemap.ts` and `src/app/robots.ts` dynamically include `/`, `/photography`, `/cinematography`, `/contact`, and all `/work/[slug]` pages.
+- **JSON-LD:** `Person` schema on Home/Contact; `CreativeWork` / `VideoObject` schema on project detail pages.
+
+### 9.2 Accessibility (WCAG 2.1 AA)
+- **Landmarks & Navigation:** `<header>`, `<nav aria-label="Primary">`, `<main id="main-content">`, `<footer>`, plus `SkipLink`.
+- **Lightbox Accessibility:** `role="dialog"`, `aria-modal="true"`, focus trap while open, `Escape` to close, `ArrowLeft`/`ArrowRight` to step frames, focus restored to the triggering thumbnail on close.
+- **Motion:** Respect `prefers-reduced-motion: reduce` for all hover/page/lightbox transitions.
+- **Forms:** Explicit `<label>` associations, `aria-invalid`, and `aria-live="polite"` status announcements.
+
+### 9.3 Responsive Behaviour
+- Mobile-first single-column editorial flow (`< 640px`), transitioning to 2-column (`md`) and 3-column (`lg`) grids with generous negative space (`gap-6` to `gap-12`).
+- Every media container reserves explicit aspect ratio (`aspect-[...]` or `width`/`height` attributes) to guarantee **Cumulative Layout Shift (`CLS`) = 0**.
+
+---
+
+## 10. Environment Variables, Security, Error Handling & Deployment Readiness
+
+### 10.1 Environment Variables
+```env
+# Public (safe for client bundle — delivery only)
+NEXT_PUBLIC_SITE_URL=https://sarthakbharija.com
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
+
+# Server-only (never prefixed with NEXT_PUBLIC_)
+CONTACT_TO_EMAIL=studio@sarthakbharija.com
+RESEND_API_KEY=re_xxxxxxxxx
+```
+- `.env.local` is gitignored; `.env.example` documents required keys without values.
+- Server-side check in `src/lib/cloudinary.ts` throws a clear build/runtime error if `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` is missing.
+
+### 10.2 Security Practices
+- **Security Headers (`next.config.ts`):**
+  - `Content-Security-Policy`: Restricts `img-src` to `'self' https://res.cloudinary.com https://i.ytimg.com data:` and `frame-src` to `https://www.youtube-nocookie.com`.
+  - `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`.
+- **Contact Endpoint Hardening (`/api/contact`):**
+  - Strict input validation & length caps (`src/lib/validation.ts`).
+  - Hidden honeypot field (`website`) to silently drop bot submissions.
+  - Per-IP rate limiting (`src/lib/rate-limit.ts`) returning `429 Too Many Requests`.
+
+### 10.3 Error Handling & Loading States
+- **Route-level Boundaries:** `src/app/error.tsx` (friendly recovery UI with retry button), `src/app/not-found.tsx` (branded 404 with link back to Selected Work).
+- **Streaming / Loading:** `loading.tsx` skeletons matching `#faf8f3` / `#f1ede4` palette to prevent jarring flashes.
+- **Media Fallbacks:** Graceful error state if a Cloudinary ID or YouTube thumbnail fails to load (never breaks layout).
+
+### 10.4 Deployment Readiness Checklist
+- [ ] `npm run build` completes with zero TypeScript or ESLint errors.
+- [ ] All static routes and `/work/[slug]` pages pre-rendered via `generateStaticParams`.
+- [ ] Environment variables configured in hosting provider (e.g., Vercel).
+- [ ] Custom domain, HTTPS, and canonical `NEXT_PUBLIC_SITE_URL` verified.
+- [ ] Lighthouse targets verified: Performance ≥ 95, Accessibility = 100, Best Practices = 100, SEO = 100.
+
+---
+
+## 11. Implementation Roadmap
+
+1. **Phase 1 — Project Scaffolding & Design Tokens**
+   - Initialize Next.js (App Router, TypeScript, Tailwind CSS), configure `tsconfig.json`, `next.config.ts`, `.env.example`, and `globals.css` (`#faf8f3`, `#993329`, typography).
+2. **Phase 2 — Types, Content Registry & Media Utilities**
+   - Implement `src/types/*`, `src/lib/cloudinary.ts`, `src/lib/youtube.ts`, and initial placeholder/seed data in `src/content/*`.
+3. **Phase 3 — Shared Layout & Reusable Components**
+   - Build `SiteHeader`, `MobileNav`, `SiteFooter`, `CloudinaryImage`, `YouTubeFacade`, `LightboxModal`, and `ProjectCard`.
+4. **Phase 4 — Page Implementations**
+   - Build `/` (Home / Selected Work), `/photography`, `/cinematography`, `/work/[slug]`, and `/contact`.
+5. **Phase 5 — Contact API, SEO & Quality Audit**
+   - Implement `/api/contact`, `sitemap.ts`, `robots.ts`, JSON-LD, keyboard/a11y testing, and responsive/CWV verification.
+6. **Phase 6 — Content Population & Launch**
+   - Replace seed entries with Sarthak's final Cloudinary `publicId`s and unlisted YouTube `videoId`s, verify `next build`, and deploy.
+
+---
+
+## 12. Decisions Requiring Approval
+
+Before proceeding to Phase 1 implementation, please confirm the following architectural choices:
+
+1. **Project Detail URL Convention:**
+   - *Recommended:* `/work/[slug]` (unified for both photography series and films).
+   - *Alternative:* `/projects/[slug]` or discipline-nested (`/photography/[slug]` and `/cinematography/[slug]`).
+2. **Which Items Get Individual Detail Pages?**
+   - *Recommended:* `hasDetailPage: true` for multi-image photo series and full films; standalone stills open directly in the Lightbox on `/photography`.
+3. **Content Management for v1:**
+   - *Recommended:* Typed TypeScript files in `src/content/` (zero CMS cost, git-backed, instant builds).
+   - *Alternative:* External headless CMS (e.g., Sanity) if non-developer editing via a web dashboard is required from day one.
+4. **Cloudinary Integration:**
+   - *Recommended:* Custom ~25-line `next/image` loader (`src/lib/cloudinary.ts`) with zero extra dependencies.
+   - *Alternative:* `next-cloudinary` (`CldImage`) package.
+5. **Contact Form Delivery:**
+   - *Recommended:* `/api/contact` Route Handler using **Resend** (free tier covers 3,000 emails/month) + direct `mailto:` fallback.
+   - *Alternative:* Static `mailto:` link only, or a different email provider (Nodemailer/SMTP, Formspree).
+6. **Typography Direction:**
+   - *Recommended:* Editorial serif display font (e.g., *Cormorant Garamond* or *Instrument Serif*) paired with a clean sans-serif UI font (e.g., *Inter* or *Plus Jakarta Sans*) via `next/font/google`.
+</file>
+
+<file path="DASHBOARD_ARCHITECTURE.md">
+# Owner Dashboard & Database Architecture — Sarthak Rajkunwar Bharija Portfolio
+
+> **Status:** Foundation Implemented (Schema, Migrations, Seed, Neon Auth, `/admin/login`, `/admin` Guard, and Public DB Reads Complete; Full CRUD UI Pending)  
+> **Companion Document:** [ARCHITECTURE.md](./ARCHITECTURE.md)  
+> **Database:** Neon PostgreSQL (`@neondatabase/serverless`) + Drizzle ORM  
+> **Authentication:** Neon Auth (Managed Better Auth via `@neondatabase/auth` — **no deprecated Stack Auth**)  
+> **Validation:** Zod  
+> **Media:** Cloudinary (Signed Uploads + Optimized Delivery) & YouTube Unlisted Embeds  
+> **Design Tokens:** Background `#faf8f3` · Primary Accent `#993329`
+
+---
+
+## 1. Overview & Architectural Goals
+
+This document specifies the upgrade of the Sarthak Rajkunwar Bharija portfolio from static TypeScript content modules (`src/content/*.ts`) to a **database-driven architecture** backed by **Neon PostgreSQL**, **Drizzle ORM**, and a protected **owner-only dashboard (`/admin`)** secured by **Neon Auth (Managed Better Auth)**.
+
+### Core Constraints
+1. **Zero public disruption:** All existing public routes (`/cinematography`, `/photography`, `/ai-videography`, `/contact`, and `/[discipline]/[slug]`), Suspense boundaries, `#faf8f3` / `#993329` visual design, and redirects (`/` and `/work/*` → `/cinematography`) remain intact.
+2. **Published-only public visibility:** Public pages, `generateStaticParams`, `generateMetadata`, and `sitemap.xml` strictly query `status = 'published'`. Draft projects are visible only inside `/admin`.
+3. **Owner-only access:** No public sign-up flow. Authentication uses Neon Managed Better Auth, paired with an explicit `admin_users` allowlist check on every server-side request and mutation.
+4. **Zero-loss migration:** All six existing video projects migrate into PostgreSQL with their exact titles, slugs, YouTube IDs, discipline assignments, and display order preserved.
+
+---
+
+## 2. Database Schema & Relationships (Drizzle ORM)
+
+All schema definitions live in `src/db/schema.ts` and are managed via `drizzle-kit` migrations (`drizzle/`).
+
+### 2.1 Entity Relationship Diagram
+
+```mermaid
+erDiagram
+    projects ||--o{ project_media : "has many (snapshots / gallery / cover)"
+    admin_users {
+        uuid id PK
+        text auth_user_id UK
+        text email UK
+        text name
+        text role
+        boolean is_active
+        timestamp created_at
+        timestamp last_login_at
+    }
+    projects {
+        uuid id PK
+        text slug UK
+        text title
+        enum discipline
+        text category
+        integer year
+        text location
+        text client
+        text summary
+        enum status
+        boolean featured
+        integer sort_order
+        varchar youtube_video_id
+        text youtube_url
+        text cover_public_id
+        text cover_alt
+        integer cover_width
+        integer cover_height
+        jsonb credits
+        boolean has_detail_page
+        timestamp published_at
+        timestamp created_at
+        timestamp updated_at
+    }
+    project_media {
+        uuid id PK
+        uuid project_id FK
+        enum role
+        text cloudinary_public_id
+        text alt
+        text caption
+        integer width
+        integer height
+        text gravity
+        integer sort_order
+        timestamp created_at
+    }
+```
+
+### Implemented Tables (`src/db/schema.ts` & `drizzle/0000_quick_umar.sql`)
+- `videos` (`id` uuid PK, `title`, `slug` unique, `description`, `category` `video_category` enum `'cinematography' | 'ai_videography'`, `youtube_video_id`, `cover_image_url`, `year`, `is_published`, `sort_order`, `created_at`, `updated_at` with `set_updated_at()` trigger)
+- `video_snapshots` (`id` uuid PK, `video_id` FK → `videos.id` `ON DELETE CASCADE`, `image_url`, `cloudinary_public_id`, `alt_text`, `sort_order`, `created_at`)
+- `photographs` (`id` uuid PK, `title`, `description`, `image_url`, `cloudinary_public_id`, `alt_text`, `width`, `height`, `is_published`, `sort_order`, `created_at`, `updated_at` with `set_updated_at()` trigger)
+- `admin_users` (`auth_user_id` uuid PK matching `neon_auth.user.id`, `created_at`)
+
+### Provisioning the First Administrator (Manual Secure Procedure)
+1. Create the owner user in **Neon Console → Auth → Users** (email + password; public sign-up is disabled via `disable_sign_up: true`).
+2. Copy the user's `id` (UUID) from `neon_auth.user` (or Neon Console).
+3. Insert that UUID into `public.admin_users`:
+   ```sql
+   INSERT INTO public.admin_users (auth_user_id) VALUES ('<neon-auth-user-uuid>') ON CONFLICT DO NOTHING;
+   ```
+4. Sign in at `/admin/login`. Any authenticated user not present in `public.admin_users` is denied access (`?error=unauthorized`).
+
+1. **Enums:**
+   - `project_discipline`: `'cinematography' | 'photography' | 'ai-videography'`
+   - `project_status`: `'draft' | 'published'`
+   - `media_role`: `'cover' | 'snapshot' | 'gallery'`
+
+2. **`projects` Table:**
+   - `id`: `uuid('id').defaultRandom().primaryKey()`
+   - `slug`: `text('slug').notNull()` (unique per discipline via composite unique index `(discipline, slug)`)
+   - `title`: `text('title').notNull()`
+   - `discipline`: `projectDisciplineEnum('discipline').notNull()`
+   - `category`: `text('category')` (nullable — hidden when unset)
+   - `year`: `integer('year')` (nullable — never fabricated)
+   - `location`: `text('location')` (nullable)
+   - `client`: `text('client')` (nullable)
+   - `summary`: `text('summary')` (nullable)
+   - `status`: `projectStatusEnum('status').default('draft').notNull()`
+   - `featured`: `boolean('featured').default(false).notNull()`
+   - `sortOrder`: `integer('sort_order').default(0).notNull()`
+   - `youtubeVideoId`: `varchar('youtube_video_id', { length: 11 })` (nullable)
+   - `youtubeUrl`: `text('youtube_url')` (nullable — preserves raw pasted URL for admin editing)
+   - `coverPublicId`: `text('cover_public_id')` (nullable — overrides YouTube thumbnail when set)
+   - `coverAlt`: `text('cover_alt')` (nullable)
+   - `coverWidth`: `integer('cover_width')` (nullable)
+   - `coverHeight`: `integer('cover_height')` (nullable)
+   - `credits`: `jsonb('credits').$type<ProjectCredit[]>()` (nullable)
+   - `hasDetailPage`: `boolean('has_detail_page').default(true).notNull()`
+   - `publishedAt`: `timestamp('published_at', { withTimezone: true })` (nullable)
+   - `createdAt`: `timestamp('created_at', { withTimezone: true }).defaultNow().notNull()`
+   - `updatedAt`: `timestamp('updated_at', { withTimezone: true }).defaultNow().notNull()`
+   - **Indexes:**
+     - `projects_discipline_slug_uq`: `uniqueIndex` on `(discipline, slug)`
+     - `projects_public_list_idx`: `index` on `(discipline, status, sort_order)`
+
+3. **`project_media` Table:**
+   - `id`: `uuid('id').defaultRandom().primaryKey()`
+   - `projectId`: `uuid('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' })`
+   - `role`: `mediaRoleEnum('role').default('snapshot').notNull()`
+   - `cloudinaryPublicId`: `text('cloudinary_public_id').notNull()`
+   - `alt`: `text('alt').notNull()`
+   - `caption`: `text('caption')` (nullable)
+   - `width`: `integer('width').notNull()` (intrinsic width to guarantee `CLS = 0`)
+   - `height`: `integer('height').notNull()`
+   - `gravity`: `text('gravity').default('auto').notNull()`
+   - `sortOrder`: `integer('sort_order').default(0).notNull()`
+   - `createdAt`: `timestamp('created_at', { withTimezone: true }).defaultNow().notNull()`
+   - **Indexes:**
+     - `project_media_order_idx`: `index` on `(project_id, role, sort_order)`
+
+4. **`admin_users` Table:**
+   - `id`: `uuid('id').defaultRandom().primaryKey()`
+   - `authUserId`: `text('auth_user_id').unique()` (nullable until first sign-in links Better Auth user ID)
+   - `email`: `text('email').notNull().unique()` (stored lowercase)
+   - `name`: `text('name')`
+   - `role`: `text('role').default('owner').notNull()`
+   - `isActive`: `boolean('is_active').default(true).notNull()`
+   - `createdAt`: `timestamp('created_at', { withTimezone: true }).defaultNow().notNull()`
+   - `lastLoginAt`: `timestamp('last_login_at', { withTimezone: true })`
+
+### 2.3 Serverless Database Client (`src/db/index.ts`)
+- Uses `neon(process.env.DATABASE_URL!)` from `@neondatabase/serverless` with `drizzle(sql, { schema })` from `drizzle-orm/neon-http` for stateless, connection-pool-safe queries across Next.js Server Components, Server Actions, and Route Handlers.
+
+---
+
+## 3. Authentication & Owner-Only Authorisation
+
+### 3.1 Neon Auth (Managed Better Auth) Setup
+Per the official Neon Auth documentation (`@neondatabase/auth`), **deprecated Stack Auth is not used**.
+
+- **Server Auth Instance (`src/lib/auth/server.ts`):**
+  ```typescript
+  import { createNeonAuth } from "@neondatabase/auth/next/server";
+
+  export const { handler, middleware, getSession, auth } = createNeonAuth();
+  ```
+- **API Proxy Route (`src/app/api/auth/[...all]/route.ts`):**
+  Exports `{ GET, POST }` from `handler`.
+- **Client Auth Helper (`src/lib/auth/client.ts`):**
+  Uses `createAuthClient` from `@neondatabase/auth/react` for sign-in and sign-out inside `/admin/login` and `AdminHeader`.
+
+### 3.2 Owner-Only Authorisation Flow (No Public Registration)
+
+```text
+Request to /admin/* or Server Action or /api/admin/*
+   │
+   ├──► 1. Edge / Middleware Gate (src/middleware.ts)
+   │       • Matches /admin/:path* (excluding /admin/login)
+   │       • Fast-path redirect to /admin/login if no session cookie
+   │
+   └──► 2. Server-Side Authoritative Guard: requireAdmin() (src/lib/auth/require-admin.ts)
+           • Calls getSession({ headers: await headers() })
+           • If !session?.user?.email -> redirect('/admin/login') or throw 401
+           • Queries admin_users WHERE lower(email) = lower(session.user.email) AND is_active = true
+           • If no matching active owner row -> throw 403 / redirect('/admin/login?error=unauthorized')
+           • Optionally binds auth_user_id and updates last_login_at on first match
+```
+
+- **No Self-Registration:** `/admin/login` exposes **sign-in only** (no sign-up tab or registration endpoint). Even if an account exists in Neon Auth, `requireAdmin()` blocks any email not explicitly seeded in `admin_users`.
+- **Mandatory Mutation Guard:** Every Server Action and `/api/admin/*` Route Handler invokes `await requireAdmin()` as its first line before parsing/writing any data.
+
+---
+
+## 4. Dashboard Routes & Component Hierarchy (`/admin`)
+
+All `/admin` UI uses the portfolio's existing palette (`#faf8f3` background, `#993329` primary accent, `#1a1917` ink, `#e3ddd0` hairline borders) for a cohesive editorial admin experience.
+
+### 4.1 Route Map
+
+| Route | Purpose | Rendering |
+| :--- | :--- | :--- |
+| `/admin/login` | Owner sign-in form (no registration) | Server shell + Client form |
+| `/admin` | Overview: counts by discipline & status, quick actions | Server Component (`requireAdmin()`) |
+| `/admin/projects` | Filterable project list (`Cinematography`, `Photography`, `AI Videography`), inline status toggle, sort order controls, delete | Server Component + Client interactive table |
+| `/admin/projects/new` | Create new project (discipline, title, slug auto-gen, YouTube URL/ID, draft/published) | Server shell + Client form |
+| `/admin/projects/[id]` | Full project editor: metadata, YouTube URL preview, Cloudinary cover uploader/selector, and snapshot/gallery manager | Server Component + Client editor islands |
+
+### 4.2 Component Hierarchy
+
+```text
+AdminLayout (src/app/admin/layout.tsx — Server, calls requireAdmin() except on /admin/login)
+├── AdminSidebar / AdminHeader (Brand link to /cinematography + /admin nav + Sign Out)
+└── <main>
+    ├── AdminOverviewPage (/admin)
+    │   └── DisciplineSummaryCards (Published vs. Draft counts)
+    ├── AdminProjectsPage (/admin/projects)
+    │   ├── DisciplineTabs (All | Cinematography | Photography | AI Videography)
+    │   └── ProjectAdminTable (Client: order up/down, status toggle, edit link, delete confirm)
+    ├── NewProjectPage (/admin/projects/new)
+    │   └── ProjectEditorForm (Client: Zod-validated fields, slug generator, YouTube input)
+    └── EditProjectPage (/admin/projects/[id])
+        ├── ProjectEditorForm (Client: metadata, status, YouTube URL/ID + live 16:9 preview)
+        ├── CoverImageManager (Client: Cloudinary signed upload or clear to fallback to YouTube thumb)
+        └── SnapshotManager (Client: Cloudinary multi-upload, alt/caption edit, reorder, delete)
+```
+
+---
+
+## 5. Secure Cloudinary Upload, Cover & Snapshot Flows
+
+1. **Signed Upload Endpoint (`POST /api/admin/cloudinary/sign`):**
+   - Calls `requireAdmin()` first.
+   - Validates `{ folder, discipline, slug }` with Zod.
+   - Generates a short-lived signature (`timestamp`, `folder: "sarthak/{discipline}/{slug}"`, `signature`) using `CLOUDINARY_API_SECRET` (strictly server-side).
+2. **Direct Browser-to-Cloudinary Upload:**
+   - `CloudinaryUploadDropzone` uploads the image directly to Cloudinary using the signed payload—avoiding Next.js body size limits for high-resolution photography.
+3. **Persistence:**
+   - Cloudinary returns `{ public_id, width, height }`.
+   - Client calls Server Action `setProjectCover` or `addProjectMedia` with `{ projectId, cloudinaryPublicId, width, height, alt, caption }` validated by Zod.
+4. **Cover Selection Flexibility:**
+   - For video projects, `coverPublicId` is optional: when `null`, public cards render `YouTubeThumbnailImage` (`maxresdefault.jpg` → `hqdefault.jpg`); when set, public cards render `CloudinaryImage`.
+
+---
+
+## 6. YouTube URL Input & Extraction
+
+- Admin enters either an 11-character YouTube ID (`uJInJ1CUIsE`) or any YouTube URL (`https://youtu.be/...`, `https://www.youtube.com/watch?v=...`).
+- Zod schema (`src/lib/validation/project.ts`) runs `extractYouTubeVideoId()` (already implemented in `src/lib/youtube.ts`) during server-side validation:
+  - Stores the canonical 11-char ID in `projects.youtube_video_id`.
+  - Stores the raw input in `projects.youtube_url`.
+  - Returns a field-level validation error if the ID/URL is malformed.
+
+---
+
+## 7. Server Actions, Validation & Cache Revalidation
+
+All mutations live in `src/actions/projects.ts` and `src/actions/media.ts`.
+
+### 7.1 Standard Mutation Pipeline
+1. **Authenticate & Authorise:** `await requireAdmin()`
+2. **Validate Input:** `zodSchema.safeParse(rawInput)` → return structured field errors on failure.
+3. **Execute Query:** Parameterized Drizzle ORM query on Neon PostgreSQL.
+4. **Revalidate Cache:**
+   - `revalidatePath("/cinematography")`
+   - `revalidatePath("/photography")`
+   - `revalidatePath("/ai-videography")`
+   - `revalidatePath(\`/${discipline}/${slug}\`)`
+   - `revalidatePath("/sitemap.xml")`
+   - `revalidatePath("/admin/projects")`
+   - `revalidateTag("projects", "max")` (when using `"use cache"` / `cacheTag`)
+
+### 7.2 Public Query Layer (`src/content/index.ts`)
+Public selectors (`getProjectsByDiscipline`, `getProjectByDisciplineAndSlug`, `getDetailProjects`, `getAdjacentProjects`) transition to reading from Drizzle ORM with an explicit `eq(projects.status, "published")` filter, preserving exact return types (`Project`) so all public UI components remain unchanged.
+
+---
+
+## 8. Environment Variables
+
+| Variable | Scope | Purpose |
+| :--- | :--- | :--- |
+| `DATABASE_URL` | Server-only | Neon PostgreSQL pooled/serverless connection string (`?sslmode=require`) |
+| `NEON_AUTH_BASE_URL` | Server-only | Neon Managed Better Auth endpoint URL from Neon Console |
+| `NEON_AUTH_COOKIE_SECRET` | Server-only | 32+ char random secret for signing auth cookies |
+| `ADMIN_OWNER_EMAIL` | Server-only | Seeded owner email for `admin_users` allowlist |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Public | Cloudinary cloud name for image delivery |
+| `CLOUDINARY_API_KEY` | Server-only | Cloudinary API key for signed uploads |
+| `CLOUDINARY_API_SECRET` | Server-only | Cloudinary API secret for upload signatures & asset cleanup |
+| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site URL for metadata & sitemap |
+| `CONTACT_TO_EMAIL` | Server-only | Recipient email for `/api/contact` |
+| `RESEND_API_KEY` | Server-only | Resend API key for contact form delivery |
+
+---
+
+## 9. Migration of Existing Projects & Implementation Roadmap
+
+### 9.1 Zero-Loss Seed & Migration Strategy (`src/db/seed.ts`)
+An idempotent seed script (`npx tsx src/db/seed.ts`) will:
+1. Upsert the owner record in `admin_users` using `ADMIN_OWNER_EMAIL`.
+2. Upsert all **6 existing video projects** (4 Cinematography + 2 AI Videography) using `onConflictDoUpdate` on `(discipline, slug)` with `status: 'published'`, preserving exact titles, slugs, YouTube IDs, `sort_order`, and empty `snapshots`:
+   - `cinematography`: `folkroom-edit` (`uJInJ1CUIsE`, order `1`), `mujtaba-aziz-naza-showreel` (`wd47CJtBPdc`, order `2`), `hazrat-nizamuddin-documentary` (`yo1G8COTpHg`, order `3`), `life-of-a-sculptor-documentary` (`JP8EgCInFpQ`, order `4`).
+   - `ai-videography`: `sanatan-premier-league` (`wW2--0siO_c`, order `1`), `5-guarantees-of-karnataka-government` (`1oOuhRTIYY8`, order `2`).
+3. Optionally seed existing photography entries when ready.
+
+### 9.2 Phased Implementation Roadmap
+
+1. **Phase 1 — Database & Drizzle Setup:** Install `drizzle-orm`, `@neondatabase/serverless`, `drizzle-kit`, `zod`, `tsx`; create `src/db/schema.ts`, `src/db/index.ts`, `drizzle.config.ts`; generate & apply initial migration to Neon.
+2. **Phase 2 — Neon Auth & Owner Guard:** Install `@neondatabase/auth`; configure `src/lib/auth/server.ts`, `src/app/api/auth/[...all]/route.ts`, `src/lib/auth/client.ts`, `src/middleware.ts`, `requireAdmin()`, and `/admin/login`.
+3. **Phase 3 — Seed & Public Read Switchover:** Run `src/db/seed.ts` to migrate the 6 existing projects; switch `src/content/index.ts` to Drizzle queries (`status = 'published'`) with cache tags and verify all public routes match current output.
+4. **Phase 4 — Admin Project CRUD & Reordering:** Build `/admin`, `/admin/projects`, `/admin/projects/new`, and `/admin/projects/[id]` with Zod-validated Server Actions, draft/publish toggles, ordering, and YouTube URL extraction.
+5. **Phase 5 — Signed Cloudinary Uploads & Snapshot Manager:** Implement `/api/admin/cloudinary/sign`, `CoverImageManager`, and `SnapshotManager` (`project_media` CRUD + reordering).
+6. **Phase 6 — Verification & Hardening:** Verify unauthenticated/non-owner blocks (`401`/`403`), draft isolation from public routes, cache revalidation after edits, `typecheck`, `lint`, and `next build`.
+</file>
+
+<file path="drizzle.config.ts">
+import dotenv from "dotenv";
+import { defineConfig } from "drizzle-kit";
+
+dotenv.config({ path: ".env.local" });
+dotenv.config();
+
+export default defineConfig({
+  schema: "./src/db/schema.ts",
+  out: "./drizzle",
+  dialect: "postgresql",
+  dbCredentials: {
+    url: process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL!,
+  },
+});
+</file>
+
+<file path="neon.ts">
+import { defineConfig } from "@neon/config/v1";
+
+// Seeded by `neon config init --from-branch` from production.
+// The AI Gateway is not readable from a branch (always available, credential-gated), so add
+// `aiGateway: true` if the policy should declare it.
+export default defineConfig({
+  auth: true,
+  buckets: {
+    uploads: { access: "private" },
+  },
+});
+</file>
+
+<file path="public/file.svg">
+<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 13.5V5.41a1 1 0 0 0-.3-.7L9.8.29A1 1 0 0 0 9.08 0H1.5v13.5A2.5 2.5 0 0 0 4 16h8a2.5 2.5 0 0 0 2.5-2.5m-1.5 0v-7H8v-5H3v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1M9.5 5V2.12L12.38 5zM5.13 5h-.62v1.25h2.12V5zm-.62 3h7.12v1.25H4.5zm.62 3h-.62v1.25h7.12V11z" clip-rule="evenodd" fill="#666" fill-rule="evenodd"/></svg>
+</file>
+
+<file path="public/globe.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g clip-path="url(#a)"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.27 14.1a6.5 6.5 0 0 0 3.67-3.45q-1.24.21-2.7.34-.31 1.83-.97 3.1M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.48-1.52a7 7 0 0 1-.96 0H7.5a4 4 0 0 1-.84-1.32q-.38-.89-.63-2.08a40 40 0 0 0 3.92 0q-.25 1.2-.63 2.08a4 4 0 0 1-.84 1.31zm2.94-4.76q1.66-.15 2.95-.43a7 7 0 0 0 0-2.58q-1.3-.27-2.95-.43a18 18 0 0 1 0 3.44m-1.27-3.54a17 17 0 0 1 0 3.64 39 39 0 0 1-4.3 0 17 17 0 0 1 0-3.64 39 39 0 0 1 4.3 0m1.1-1.17q1.45.13 2.69.34a6.5 6.5 0 0 0-3.67-3.44q.65 1.26.98 3.1M8.48 1.5l.01.02q.41.37.84 1.31.38.89.63 2.08a40 40 0 0 0-3.92 0q.25-1.2.63-2.08a4 4 0 0 1 .85-1.32 7 7 0 0 1 .96 0m-2.75.4a6.5 6.5 0 0 0-3.67 3.44 29 29 0 0 1 2.7-.34q.31-1.83.97-3.1M4.58 6.28q-1.66.16-2.95.43a7 7 0 0 0 0 2.58q1.3.27 2.95.43a18 18 0 0 1 0-3.44m.17 4.71q-1.45-.12-2.69-.34a6.5 6.5 0 0 0 3.67 3.44q-.65-1.27-.98-3.1" fill="#666"/></g><defs><clipPath id="a"><path fill="#fff" d="M0 0h16v16H0z"/></clipPath></defs></svg>
+</file>
+
+<file path="public/next.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 394 80"><path fill="#000" d="M262 0h68.5v12.7h-27.2v66.6h-13.6V12.7H262V0ZM149 0v12.7H94v20.4h44.3v12.6H94v21h55v12.6H80.5V0h68.7zm34.3 0h-17.8l63.8 79.4h17.9l-32-39.7 32-39.6h-17.9l-23 28.6-23-28.6zm18.3 56.7-9-11-27.1 33.7h17.8l18.3-22.7z"/><path fill="#000" d="M81 79.3 17 0H0v79.3h13.6V17l50.2 62.3H81Zm252.6-.4c-1 0-1.8-.4-2.5-1s-1.1-1.6-1.1-2.6.3-1.8 1-2.5 1.6-1 2.6-1 1.8.3 2.5 1a3.4 3.4 0 0 1 .6 4.3 3.7 3.7 0 0 1-3 1.8zm23.2-33.5h6v23.3c0 2.1-.4 4-1.3 5.5a9.1 9.1 0 0 1-3.8 3.5c-1.6.8-3.5 1.3-5.7 1.3-2 0-3.7-.4-5.3-1s-2.8-1.8-3.7-3.2c-.9-1.3-1.4-3-1.4-5h6c.1.8.3 1.6.7 2.2s1 1.2 1.6 1.5c.7.4 1.5.5 2.4.5 1 0 1.8-.2 2.4-.6a4 4 0 0 0 1.6-1.8c.3-.8.5-1.8.5-3V45.5zm30.9 9.1a4.4 4.4 0 0 0-2-3.3 7.5 7.5 0 0 0-4.3-1.1c-1.3 0-2.4.2-3.3.5-.9.4-1.6 1-2 1.6a3.5 3.5 0 0 0-.3 4c.3.5.7.9 1.3 1.2l1.8 1 2 .5 3.2.8c1.3.3 2.5.7 3.7 1.2a13 13 0 0 1 3.2 1.8 8.1 8.1 0 0 1 3 6.5c0 2-.5 3.7-1.5 5.1a10 10 0 0 1-4.4 3.5c-1.8.8-4.1 1.2-6.8 1.2-2.6 0-4.9-.4-6.8-1.2-2-.8-3.4-2-4.5-3.5a10 10 0 0 1-1.7-5.6h6a5 5 0 0 0 3.5 4.6c1 .4 2.2.6 3.4.6 1.3 0 2.5-.2 3.5-.6 1-.4 1.8-1 2.4-1.7a4 4 0 0 0 .8-2.4c0-.9-.2-1.6-.7-2.2a11 11 0 0 0-2.1-1.4l-3.2-1-3.8-1c-2.8-.7-5-1.7-6.6-3.2a7.2 7.2 0 0 1-2.4-5.7 8 8 0 0 1 1.7-5 10 10 0 0 1 4.3-3.5c2-.8 4-1.2 6.4-1.2 2.3 0 4.4.4 6.2 1.2 1.8.8 3.2 2 4.3 3.4 1 1.4 1.5 3 1.5 5h-5.8z"/></svg>
+</file>
+
+<file path="public/vercel.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+</file>
+
+<file path="public/window.svg">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.5 2.5h13v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1zM0 1h16v11.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 12.5zm3.75 4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M7 4.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m1.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5" fill="#666"/></svg>
+</file>
+
+<file path="src/app/globals.css">
+@import "tailwindcss";
+
+:root {
+  --background: #faf8f3;
+  --foreground: #1a1917;
+  --primary: #993329;
+  --ink-muted: #6b655e;
+  --surface-subtle: #f1ede4;
+  --border: #e3ddd0;
+  --radius-media: 12px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --radius-media: var(--radius-media);
+  --font-sans: var(--font-sans-ui);
+  --font-serif: var(--font-serif-display);
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Native <dialog> modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(20, 18, 16, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</file>
+
+<file path="src/app/layout.tsx">
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { createPageMetadata } from "@/lib/metadata";
+import "./globals.css";
+
+const serifDisplay = Cormorant_Garamond({
+  variable: "--font-serif-display",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
+const sansUi = Inter({
+  variable: "--font-sans-ui",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = createPageMetadata();
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${serifDisplay.variable} ${sansUi.variable} h-full antialiased`}
+    >
+      <body
+        id="top"
+        className="flex min-h-full flex-col bg-background text-foreground selection:bg-primary selection:text-background"
+      >
+        <SkipLink />
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
+</file>
+
+<file path="src/app/page.tsx">
+import { redirect } from "next/navigation";
+
+export default function RootPage() {
+  redirect("/cinematography");
+}
+</file>
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+.neon
+</file>
+
+<file path="AGENTS.md">
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+</file>
+
+<file path="eslint.config.mjs">
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
+]);
+
+export default eslintConfig;
+</file>
+
+<file path="next.config.ts">
+import type { NextConfig } from "next";
+
+const securityHeaders = [
+  {
+    key: "X-Content-Type-Options",
+    value: "nosniff",
+  },
+  {
+    key: "Referrer-Policy",
+    value: "strict-origin-when-cross-origin",
+  },
+  {
+    key: "X-Frame-Options",
+    value: "SAMEORIGIN",
+  },
+  {
+    key: "Content-Security-Policy",
+    value: [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' https://res.cloudinary.com https://i.ytimg.com data: blob:",
+      "frame-src 'self' https://www.youtube-nocookie.com",
+      "connect-src 'self'",
+      "font-src 'self' data:",
+    ].join("; "),
+  },
+];
+
+const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+      },
+    ],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/work",
+        destination: "/cinematography",
+        permanent: true,
+      },
+      {
+        source: "/work/:path*",
+        destination: "/cinematography",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ];
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
+</file>
+
+<file path="package.json">
+{
+  "name": "sarthak-bharija-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx --env-file=.env.local src/db/seed.ts"
+  },
+  "dependencies": {
+    "@neon/config": "^1.18.2",
+    "@neon/env": "^2.1.31",
+    "@neondatabase/auth": "^0.6.0-beta",
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}
+</file>
+
+<file path="README.md">
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
+
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+</file>
+
+<file path="tsconfig.json">
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+</file>
+
+</files>
