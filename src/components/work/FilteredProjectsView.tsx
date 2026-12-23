@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CloudinaryImage } from "@/components/media/CloudinaryImage";
 import { LightboxModal } from "@/components/media/LightboxModal";
 import { ProjectCard } from "@/components/work/ProjectCard";
@@ -20,6 +20,25 @@ export function FilteredProjectsView({
   const searchParams = useSearchParams();
   const activeCategory = searchParams.get("category") ?? "all";
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [revealedSlug, setRevealedSlug] = useState<string | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!revealedSlug) return;
+
+    const handlePointerDownOutside = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+      const card = target.closest("[data-photo-slug]");
+      if (!card || card.getAttribute("data-photo-slug") !== revealedSlug) {
+        setRevealedSlug(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDownOutside);
+    return () =>
+      document.removeEventListener("pointerdown", handlePointerDownOutside);
+  }, [revealedSlug]);
 
   const filtered =
     activeCategory === "all"
@@ -36,7 +55,10 @@ export function FilteredProjectsView({
 
     return (
       <>
-        <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-6">
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-6"
+        >
           {filtered.map((project, index) => {
             if (project.hasDetailPage) {
               return (
@@ -54,12 +76,25 @@ export function FilteredProjectsView({
             const assetIndex = standaloneAssets.findIndex(
               (a) => a.publicId === project.coverImage!.publicId
             );
+            const isRevealed = revealedSlug === project.slug;
 
             return (
-              <article key={project.slug} className="group">
+              <article
+                key={project.slug}
+                data-photo-slug={project.slug}
+                className="group"
+              >
                 <button
                   type="button"
-                  onClick={() => setLightboxIndex(assetIndex)}
+                  onClick={() => {
+                    const isTouchOnly = window.matchMedia("(hover: none)").matches;
+                    if (isTouchOnly && !isRevealed) {
+                      setRevealedSlug(project.slug);
+                      return;
+                    }
+                    setRevealedSlug(null);
+                    setLightboxIndex(assetIndex);
+                  }}
                   aria-label={
                     project.year
                       ? `View ${project.title} (${project.year})`
@@ -76,10 +111,16 @@ export function FilteredProjectsView({
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+                      isRevealed ? "opacity-100" : "opacity-0"
+                    }`}
                   />
 
-                  <div className="pointer-events-none absolute inset-x-0 top-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 sm:p-8">
+                  <div
+                    className={`pointer-events-none absolute inset-x-0 top-0 p-6 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-8 ${
+                      isRevealed ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
                     {project.year !== undefined && (
                       <p className="text-xs tracking-[0.14em] text-white/90">
                         {project.year}

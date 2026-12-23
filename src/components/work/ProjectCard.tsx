@@ -67,10 +67,16 @@ export function ProjectCard({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+            variant === "cinematic" ? "[@media(hover:none)]:opacity-100" : ""
+          }`}
         />
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 sm:p-8 md:p-10">
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-8 md:p-10 ${
+            variant === "cinematic" ? "[@media(hover:none)]:opacity-100" : ""
+          }`}
+        >
           {project.year !== undefined && (
             <p className="text-xs tracking-[0.14em] text-white/90">
               {project.year}
