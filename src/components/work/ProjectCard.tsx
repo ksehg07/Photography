@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import { CloudinaryImage } from "@/components/media/CloudinaryImage";
 import { YouTubeThumbnailImage } from "@/components/media/YouTubeThumbnailImage";
-import { getProjectHref } from "@/lib/project-routes";
 import { isCloudinaryConfigured } from "@/lib/cloudinary";
+import { getProjectHref } from "@/lib/project-routes";
 import type { Project } from "@/types/project";
 
 interface ProjectCardProps {
@@ -10,21 +13,36 @@ interface ProjectCardProps {
   priority?: boolean;
   /** "cinematic" = 16:9 near-full-width frame; "natural" = preserves original image proportions */
   variant?: "cinematic" | "natural";
+  /** Controlled touch-reveal state for hover-incapable devices */
+  isRevealed?: boolean;
+  onTouchReveal?: (slug: string) => void;
 }
 
 export function ProjectCard({
   project,
   priority = false,
   variant = "cinematic",
+  isRevealed = false,
+  onTouchReveal,
 }: ProjectCardProps) {
   const href = getProjectHref(project);
   const hasCustomCover =
     Boolean(project.coverImage) && isCloudinaryConfigured();
 
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (!onTouchReveal) return;
+    const isTouchOnly = window.matchMedia("(hover: none)").matches;
+    if (isTouchOnly && !isRevealed) {
+      event.preventDefault();
+      onTouchReveal(project.slug);
+    }
+  }
+
   return (
-    <article className="group">
+    <article data-project-slug={project.slug} className="group">
       <Link
         href={href}
+        onClick={handleClick}
         aria-label={
           project.year ? `${project.title} (${project.year})` : project.title
         }
@@ -67,14 +85,14 @@ export function ProjectCard({
 
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
-            variant === "cinematic" ? "[@media(hover:none)]:opacity-100" : ""
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100 ${
+            isRevealed ? "opacity-100" : "opacity-0"
           }`}
         />
 
         <div
-          className={`pointer-events-none absolute inset-x-0 top-0 p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-8 md:p-10 ${
-            variant === "cinematic" ? "[@media(hover:none)]:opacity-100" : ""
+          className={`pointer-events-none absolute inset-x-0 top-0 p-6 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-8 md:p-10 ${
+            isRevealed ? "opacity-100" : "opacity-0"
           }`}
         >
           {project.year !== undefined && (

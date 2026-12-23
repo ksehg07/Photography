@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CloudinaryImage } from "@/components/media/CloudinaryImage";
 import { LightboxModal } from "@/components/media/LightboxModal";
 import { ProjectCard } from "@/components/work/ProjectCard";
@@ -21,7 +21,6 @@ export function FilteredProjectsView({
   const activeCategory = searchParams.get("category") ?? "all";
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [revealedSlug, setRevealedSlug] = useState<string | null>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!revealedSlug) return;
@@ -29,15 +28,22 @@ export function FilteredProjectsView({
     const handlePointerDownOutside = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
       if (!target) return;
-      const card = target.closest("[data-photo-slug]");
-      if (!card || card.getAttribute("data-photo-slug") !== revealedSlug) {
+      const card = target.closest("[data-project-slug]");
+      if (!card || card.getAttribute("data-project-slug") !== revealedSlug) {
         setRevealedSlug(null);
       }
     };
 
+    const handleScroll = () => {
+      setRevealedSlug(null);
+    };
+
     document.addEventListener("pointerdown", handlePointerDownOutside);
-    return () =>
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
       document.removeEventListener("pointerdown", handlePointerDownOutside);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, [revealedSlug]);
 
   const filtered =
@@ -55,10 +61,7 @@ export function FilteredProjectsView({
 
     return (
       <>
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-6"
-        >
+        <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 md:gap-6">
           {filtered.map((project, index) => {
             if (project.hasDetailPage) {
               return (
@@ -67,6 +70,8 @@ export function FilteredProjectsView({
                   project={project}
                   variant="natural"
                   priority={index < 2}
+                  isRevealed={revealedSlug === project.slug}
+                  onTouchReveal={setRevealedSlug}
                 />
               );
             }
@@ -81,13 +86,14 @@ export function FilteredProjectsView({
             return (
               <article
                 key={project.slug}
-                data-photo-slug={project.slug}
+                data-project-slug={project.slug}
                 className="group"
               >
                 <button
                   type="button"
                   onClick={() => {
-                    const isTouchOnly = window.matchMedia("(hover: none)").matches;
+                    const isTouchOnly =
+                      window.matchMedia("(hover: none)").matches;
                     if (isTouchOnly && !isRevealed) {
                       setRevealedSlug(project.slug);
                       return;
@@ -111,13 +117,13 @@ export function FilteredProjectsView({
 
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br from-black/65 via-black/35 to-black/15 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100 ${
                       isRevealed ? "opacity-100" : "opacity-0"
                     }`}
                   />
 
                   <div
-                    className={`pointer-events-none absolute inset-x-0 top-0 p-6 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-8 ${
+                    className={`pointer-events-none absolute inset-x-0 top-0 p-6 transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-100 group-focus-visible:opacity-100 sm:p-8 ${
                       isRevealed ? "opacity-100" : "opacity-0"
                     }`}
                   >
@@ -150,7 +156,7 @@ export function FilteredProjectsView({
     );
   }
 
-  // Cinematography & AI Videography: single-column near-full-width 16:9 clean thumbnails
+  // Cinematography & AI Films: single-column near-full-width 16:9 clean thumbnails
   return (
     <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
       {filtered.map((project, index) => (
@@ -159,6 +165,8 @@ export function FilteredProjectsView({
           project={project}
           variant="cinematic"
           priority={index === 0}
+          isRevealed={revealedSlug === project.slug}
+          onTouchReveal={setRevealedSlug}
         />
       ))}
     </div>
