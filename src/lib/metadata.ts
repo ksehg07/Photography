@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/content/site";
 import { getCloudinaryOgImageUrl } from "@/lib/cloudinary";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sarthakrajkunwarbharija.in"
+).replace(/\/$/, "");
 
 interface PageMetadataInput {
   title?: string;
@@ -18,8 +20,8 @@ export function createPageMetadata({
   ogPublicId,
 }: PageMetadataInput = {}): Metadata {
   const fullTitle = title
-    ? `${title} — ${siteConfig.brandName}`
-    : `${siteConfig.brandName} — ${siteConfig.tagline}`;
+    ? `${title} — Sarthak Raj Kunwar Bharija`
+    : `Sarthak Raj Kunwar Bharija — Filmmaker, Cinematographer & Creative Director`;
 
   const ogImage = ogPublicId ? getCloudinaryOgImageUrl(ogPublicId) : undefined;
   const canonicalUrl = new URL(path, SITE_URL).toString();
@@ -31,11 +33,15 @@ export function createPageMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
+    robots: {
+      index: true,
+      follow: true,
+    },
     openGraph: {
       title: fullTitle,
       description,
       url: canonicalUrl,
-      siteName: siteConfig.brandName,
+      siteName: "Sarthak Raj Kunwar Bharija",
       type: "website",
       ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),
     },
